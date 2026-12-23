@@ -76,7 +76,7 @@ Forks, archived repositories and templates are skipped. Repositories that re-upl
 
 Every app page has links to report the app or, for its author, to have it removed. Both open an issue here. Maintainers remove a repository or an account by adding it to `blocklist.txt`; it is gone after the next crawl. Authors who opted in can also just take the topic or manifest away.
 
-**Nobody reviews these apps.** Anyone can add the topic, and an install command can do anything. Read it before running it.
+**Apps are not checked by Oma Apps.** Anyone can add the topic, and an install command can do anything. Read it before running it.
 
 ## Command line
 

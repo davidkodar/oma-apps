@@ -61,6 +61,7 @@ PAGE = """<!doctype html>
       <h2>Install</h2>
       <p class="soft">{method}</p>
       <ul class="notice">
+        <li><b>Not checked by Oma Apps.</b> Look at <a href="{repo_url}">the project on GitHub</a> before you install it.</li>
 {warnings}      </ul>
       <pre id="install" class="wrap">{install}</pre>
       <button class="button" type="button" data-copy="install">Copy command</button>
@@ -90,7 +91,6 @@ def issue_url(template, title, app_id):
 
 
 def warnings_for(app):
-    yield "Nobody has reviewed this app. Look through its repository before you install it."
     days = (datetime.now(timezone.utc) - datetime.fromisoformat(app["created"])).days
     if days < YOUNG_DAYS:
         yield f"This project is new: it started on {app['created'][:10]}, so few people have tried it."

@@ -9,13 +9,13 @@ const METHODS = {
   unpack: "Unpacks only, start it yourself",
   custom: "Install command from the author",
 };
-const state = { apps: [], query: "", category: "All", sort: "updated" };
+const state = { apps: [], query: "", category: "All", sort: "updated", newStart: 0 };
 const CHECKS = {
   ready: (app) => app.ready,
   active: (app) => activity(app.updated).level === "active",
   listed: (app) => app.listed,
 };
-const NEW_COUNT = 16;
+const NEW_DAYS = 60;
 
 // Catalog text comes from strangers' repositories: textContent only, https only.
 const https = (url) => (typeof url === "string" && url.startsWith("https://") ? url : "");
@@ -46,7 +46,7 @@ const pageOf = (app) => `app/${app.id.split("/").map(encodeURIComponent).join("/
 function remember(event, app) {
   if (event.ctrlKey || event.metaKey || event.shiftKey) return; // opens elsewhere
   sessionStorage.setItem("opened", new URL(pageOf(app), location.href).pathname);
-  history.replaceState({ last: app.id, scroll: scrollY }, "");
+  history.replaceState({ last: app.id, scroll: scrollY, newStart: state.newStart }, "");
   highlight(app.id);
 }
 
@@ -73,6 +73,7 @@ function readAddress(categories) {
   $("search").value = state.query = params.get("q") ?? "";
   if (categories.includes(params.get("category"))) state.category = params.get("category");
   const sorts = [...$("sort").options].map((option) => option.value);
+  if (state.category === "New") state.sort = "added";
   if (sorts.includes(params.get("sort"))) state.sort = params.get("sort");
   $("sort").value = state.sort;
   for (const name of Object.keys(CHECKS)) $(name).checked = params.get(name) === "1";
@@ -108,23 +109,46 @@ function makeCard(app) {
   return card;
 }
 
-// The latest apps their authors listed, whatever their star count.
-function renderNew() {
-  const latest = state.apps.filter((app) => app.listed && app.ready)
-    .sort((a, b) => b.added.localeCompare(a.added)).slice(0, NEW_COUNT);
+// Joined lately and can be installed. The New section and the New category share this.
+const isNew = (app) => app.ready && Date.now() - new Date(app.added) < NEW_DAYS * 86400000;
+
+// Apps their authors listed come first, whatever their star count.
+function fillNew() {
+  const latest = state.apps.filter(isNew)
+    .sort((a, b) => b.listed - a.listed || b.added.localeCompare(a.added));
   $("new-row").replaceChildren(...latest.map((app) => {
     const card = makeCard(app);
     card.classList.add("compact");
     return card;
   }));
+  $("new-all").textContent = `See all ${latest.length}`;
 }
 
-// Show whole rows only: one row, or a few on narrow windows where a row holds one or two.
-function fitNew() {
-  if ($("new").hidden) return;
+// Show one page of whole cards: one row, or a few where a row holds only one or two.
+function showNew(step = 0) {
+  const cards = [...$("new-row").children];
+  if ($("new").hidden || !cards.length) return;
   const columns = getComputedStyle($("new-row")).gridTemplateColumns.split(" ").length;
-  const count = columns * ({ 1: 3, 2: 2 }[columns] ?? 1);
-  [...$("new-row").children].forEach((card, index) => { card.hidden = index >= count; });
+  const size = columns * ({ 1: 3, 2: 2 }[columns] ?? 1);
+  const pages = Math.ceil(cards.length / size);
+  const page = Math.min(Math.max(Math.floor(state.newStart / size) + step, 0), pages - 1);
+  if (step) state.newStart = page * size;
+  cards.forEach((card, index) => { card.hidden = Math.floor(index / size) !== page; });
+  $("new-page").textContent = `${page + 1} of ${pages}`;
+  $("new-prev").disabled = page === 0;
+  $("new-next").disabled = page === pages - 1;
+}
+
+const inCategory = (app, name) =>
+  name === "All" || (name === "New" ? isNew(app) : app.category === name);
+
+function chooseCategory(name) {
+  // New reads best newest first; put the usual order back afterwards.
+  if (name === "New") state.sort = "added";
+  else if (state.category === "New" && state.sort === "added") state.sort = "updated";
+  $("sort").value = state.sort;
+  state.category = name;
+  render();
 }
 
 function render() {
@@ -133,19 +157,17 @@ function render() {
   const pool = state.apps.filter((app) =>
     checks.every((name) => CHECKS[name](app)) && words.every((word) => app.haystack.includes(word)));
 
-  const counts = new Map();
-  for (const app of pool) counts.set(app.category, (counts.get(app.category) ?? 0) + 1);
   for (const pill of $("categories").children) {
     const name = pill.dataset.category;
-    pill.textContent = `${name} ${name === "All" ? pool.length : counts.get(name) ?? 0}`;
+    pill.textContent = `${name} ${pool.filter((app) => inCategory(app, name)).length}`;
     pill.setAttribute("aria-pressed", String(name === state.category));
   }
 
-  $("new").hidden = Boolean(words.length || checks.length || state.category !== "All" || !state.apps.length);
+  $("new").hidden = Boolean(words.length || checks.length || state.category !== "All" || !$("new-row").children.length);
 
-  fitNew();
+  showNew();
 
-  const shown = pool.filter((app) => state.category === "All" || app.category === state.category);
+  const shown = pool.filter((app) => inCategory(app, state.category));
   const key = state.sort;
   shown.sort((a, b) => (key === "stars" ? b.stars - a.stars : b[key].localeCompare(a[key])));
   $("result").textContent = shown.length
@@ -179,7 +201,13 @@ async function start() {
     }
   });
 
-  addEventListener("resize", fitNew);
+  addEventListener("resize", () => showNew());
+  $("new-prev").onclick = () => showNew(-1);
+  $("new-next").onclick = () => showNew(1);
+  $("new-all").onclick = () => {
+    chooseCategory("New");
+    $("categories").scrollIntoView({ block: "nearest" });
+  };
 
   try {
     state.apps = await load("apps.json");
@@ -196,15 +224,16 @@ async function start() {
   }
   const names = [...new Set(state.apps.map((app) => app.category))]
     .sort((a, b) => (a === "Community") - (b === "Community") || a.localeCompare(b));
-  $("categories").replaceChildren(...["All", ...names].map((name) => {
+  $("categories").replaceChildren(...["All", "New", ...names].map((name) => {
     const pill = document.createElement("button");
     pill.type = "button";
     pill.dataset.category = name;
-    pill.onclick = () => { state.category = name; render(); };
+    pill.onclick = () => chooseCategory(name);
     return pill;
   }));
-  readAddress(names);
-  renderNew();
+  readAddress(["New", ...names]);
+  state.newStart = history.state?.newStart ?? 0;
+  fillNew();
   render();
   // The browser restores the scroll position before the cards exist, so do it here.
   if (history.state?.last) {

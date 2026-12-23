@@ -38,7 +38,13 @@
       <label class="check"><input id="listed" type="checkbox"> Listed by author</label>
     </div>
     <section id="new" aria-labelledby="new-title" hidden>
-      <h2 id="new-title">New</h2>
+      <div class="new-head">
+        <h2 id="new-title">New</h2>
+        <button id="new-all" class="link" type="button">See all</button>
+        <span id="new-page" role="status"></span>
+        <button id="new-prev" class="button arrow" type="button" aria-label="Previous new apps">‹</button>
+        <button id="new-next" class="button arrow" type="button" aria-label="Next new apps">›</button>
+      </div>
       <div id="new-row" class="row"></div>
     </section>
     <div id="categories" class="pills" role="group" aria-label="Category"></div>

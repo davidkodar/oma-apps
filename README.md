@@ -66,6 +66,8 @@ Each app gets its own page at `app/<owner>/<repo>/`, with a preview when the lin
 
 **Activity** comes from the last commit on the default branch: active up to 60 days, quiet up to 180, then "maybe abandoned".
 
+**New** means it joined in the last 60 days and is ready to install.
+
 **Ready to install** means the command leaves something you can start. For a Linux archive, the crawler lists its contents to find the program, without unpacking or running it, and remembers the answer in `archives.json`.
 
 Forks, archived repositories and templates are skipped. Repositories that re-upload another app with the same manifest are dropped in favour of the one with most stars.

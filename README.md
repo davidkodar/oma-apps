@@ -1,5 +1,9 @@
 # Oma Apps
 
+**[Open the store: davidkodar.github.io/oma-apps](https://davidkodar.github.io/oma-apps/)**
+
+[![The store, with search, filters and a row of new apps](preview.png)](https://davidkodar.github.io/oma-apps/)
+
 A web store for community [Omarchy](https://omarchy.org) apps, with no server behind it. A GitHub Action searches GitHub every six hours and writes `apps.json`; GitHub Pages serves a static page that reads it.
 
 Community project, not affiliated with Omarchy.

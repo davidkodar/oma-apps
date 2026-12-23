@@ -47,7 +47,6 @@ const pageOf = (app) => `app/${app.id.split("/").map(encodeURIComponent).join("/
 // Remember where the visitor was, so coming back continues from there.
 function remember(event, app) {
   if (event.ctrlKey || event.metaKey || event.shiftKey) return; // opens elsewhere
-  sessionStorage.setItem("opened", new URL(pageOf(app), location.href).pathname);
   history.replaceState({ last: app.id, scroll: scrollY, newStart: state.newStart }, "");
   highlight(app.id);
 }

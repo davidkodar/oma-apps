@@ -1,4 +1,8 @@
+import io
+import os
 import unittest
+import urllib.error
+from unittest import mock
 
 import crawler
 
@@ -94,6 +98,19 @@ class Install(unittest.TestCase):
     def test_commands_that_hide_something_are_refused(self):
         for command in ("yay -S a\nrm -rf ~", "yay -S a\u202e", "yay\u200b -S a", "x" * 501, 7):
             self.assertEqual(crawler.safe_command(command), "")
+
+
+class RateLimit(unittest.TestCase):
+    def test_waiting_is_capped(self):
+        def limited(*_, **__):
+            raise urllib.error.HTTPError("", 429, "", {"Retry-After": "406"}, io.BytesIO(b"{}"))
+
+        with (mock.patch.dict(os.environ, GITHUB_TOKEN="x"), mock.patch.object(crawler, "waited", 0.0),
+              mock.patch("urllib.request.urlopen", limited), mock.patch("time.sleep") as sleep,
+              mock.patch("sys.stderr", io.StringIO())):
+            with self.assertRaises(crawler.GitHubError):
+                crawler.request("/search/code")
+        self.assertLessEqual(sum(c.args[0] for c in sleep.call_args_list), crawler.MAX_WAIT)
 
 
 class Images(unittest.TestCase):

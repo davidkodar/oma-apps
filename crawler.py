@@ -30,6 +30,8 @@ from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parent
 API = "https://api.github.com"
+MAX_WAIT = 900  # seconds spent on rate limits per crawl, well under the job timeout
+waited = 0.0
 
 LISTED_TOPICS = ("omarchy-app", "omarchy-apps")
 DISCOVERY_TOPICS = ("omarchy", "omarchy-linux")
@@ -92,6 +94,7 @@ class GitHubError(Exception):
 
 def request(path, payload=None, attempts=5):
     """Call the API as JSON, waiting out rate limits and retrying brief faults."""
+    global waited
     headers = {
         "Accept": "application/vnd.github+json",
         "Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}",
@@ -117,15 +120,17 @@ def request(path, payload=None, attempts=5):
                     wait = int(error.headers["X-RateLimit-Reset"]) - time.time() + 1
                 else:
                     wait = 60
-                if wait > 900:
+                if waited + wait > MAX_WAIT:
                     break
             elif error.code < 500:
                 break
         except (urllib.error.URLError, TimeoutError, ConnectionError, json.JSONDecodeError) as error:
             problem = str(error)
         if attempt < attempts - 1:
-            print(f"  retrying in {max(wait, 1):.0f}s ({problem[:120]})", file=sys.stderr)
-            time.sleep(max(wait, 1))
+            wait = max(wait, 1)
+            print(f"  {path[:60]}: retrying in {wait:.0f}s ({problem[:80]})", file=sys.stderr)
+            waited += wait
+            time.sleep(wait)
     raise GitHubError(f"{path.split('?')[0]}: {problem}")
 
 

@@ -70,8 +70,8 @@
     "hyprmon-linux-arm64",
     "hyprmon"
   ],
-  "https://github.com/ferdousbhai/icloud-for-omarchy/releases/download/v0.24.0/icloud-0.24.0-1-aarch64.pkg.tar.zst": [],
-  "https://github.com/ferdousbhai/icloud-for-omarchy/releases/download/v0.24.0/icloud-0.24.0-1-x86_64.pkg.tar.zst": [],
+  "https://github.com/ferdousbhai/icloud-for-omarchy/releases/download/v0.25.0/icloud-0.25.0-1-aarch64.pkg.tar.zst": [],
+  "https://github.com/ferdousbhai/icloud-for-omarchy/releases/download/v0.25.0/icloud-0.25.0-1-x86_64.pkg.tar.zst": [],
   "https://github.com/guicybercode/kokuban.rs/releases/download/v0.4/kokuban-v0.4-x86_64-unknown-linux-gnu.tar.gz": [
     "kokuban-v0.4-x86_64-unknown-linux-gnu/kokuban",
     "kokuban"

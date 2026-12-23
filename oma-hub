@@ -1,0 +1,69 @@
+#!/usr/bin/env bash
+# Search and install community Omarchy apps from the Oma Apps catalog.
+set -euo pipefail
+
+url="${OMA_HUB_URL:-https://davidkodar.github.io/oma-apps/apps.json}"
+
+usage() {
+  cat <<'HELP'
+Usage: oma-hub <command>
+
+  list                  all apps, most stars first
+  search <words>        apps matching every word
+  show <owner/repo>     details and the install command
+  install <owner/repo>  show the install command, ask, then run it
+HELP
+}
+
+die() { echo "oma-hub: $*" >&2; exit 1; }
+
+table() {
+  jq -r "$1"' | .[] | [.id, "★ \(.stars)", .category, .description[0:70]] | @tsv' "${@:2}" <<<"$catalog" |
+    column -t -s $'\t'
+}
+
+# Accepts owner/repo, or a bare name when only one app has it.
+find_app() {
+  local found
+  found=$(jq -c --arg q "${1,,}" '[.[] | select((.id | ascii_downcase) == $q)] as $exact
+    | if $exact != [] then $exact else
+        [.[] | select((.name | ascii_downcase) == $q or (.id | ascii_downcase | split("/")[1]) == $q)]
+      end' <<<"$catalog")
+  case $(jq length <<<"$found") in
+    0) die "no app called '$1'. Try: oma-hub search $1" ;;
+    1) jq -c --arg arch "$(uname -m)" \
+         '.[0] | .run = (if $arch == "aarch64" then .install_aarch64 // .install else .install end)' <<<"$found" ;;
+    *) die "several apps match '$1': $(jq -r 'map(.id) | join(", ")' <<<"$found")" ;;
+  esac
+}
+
+show() {
+  jq -r '"\(.name)  ★ \(.stars)  \(.category)\n\(.description)\n\n\(.repo_url)\n\nInstall:\n  \(.run)"' <<<"$1"
+}
+
+command="${1:-help}"
+shift || true
+case "$command" in
+  list|search|show|install) ;;
+  help|-h|--help) usage; exit ;;
+  *) usage >&2; exit 2 ;;
+esac
+[[ $command == list || $# -gt 0 ]] || { usage >&2; exit 2; }
+command -v jq >/dev/null || die "jq is required: sudo pacman -S jq"
+catalog=$(curl -fsSL "$url") || die "could not download $url"
+
+case "$command" in
+  list) table '.' ;;
+  search)
+    table '[.[] | select(([.name, .id, .description, .author, .category] + .tags | join(" ") | ascii_downcase) as $text
+      | all($q | ascii_downcase | splits(" +") | select(. != ""); . as $w | $text | contains($w)))]' --arg q "$*" ;;
+  show) app=$(find_app "$1"); show "$app" ;;
+  install)
+    app=$(find_app "$1")
+    show "$app"
+    echo
+    echo "Nobody has reviewed this app. Check the repository first."
+    read -rp "Run this command? [y/N] " answer </dev/tty
+    [[ $answer == [yY]* ]] || die "cancelled"
+    bash -c "$(jq -r .run <<<"$app")" ;;
+esac

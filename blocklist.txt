@@ -1,0 +1,2 @@
+# Repositories (owner/name) or whole accounts (owner) to keep out of the store.
+# One per line. Applied on the next crawl.

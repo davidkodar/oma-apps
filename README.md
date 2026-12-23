@@ -1,0 +1,101 @@
+# Oma Apps
+
+A web store for community [Omarchy](https://omarchy.org) apps, with no server behind it. A GitHub Action searches GitHub every six hours and writes `apps.json`; GitHub Pages serves a static page that reads it.
+
+Community project, not affiliated with Omarchy.
+
+## List your app
+
+1. Add the topic `omarchy-app` to your GitHub repository.
+2. Optionally, add an `omarchy-app.toml` at the root of your default branch.
+
+It shows up after the next crawl. There is nothing to submit and nobody to ask.
+
+### `omarchy-app.toml`
+
+Every field is optional, and the file may be empty.
+
+| Field | Type | Without it |
+|---|---|---|
+| `name` | string | Repository name |
+| `tagline` or `description` | string | GitHub description |
+| `category` | string | Guessed from topics, else `Community` |
+| `tags` | list of strings | GitHub topics |
+| `author` | string | Repository owner |
+| `license` | string | License GitHub detected |
+| `icon` | path or URL | None |
+| `screenshot` | path or URL | First screenshot in the README |
+| `install` | string | See below |
+
+```toml
+name = "My App"
+tagline = "One sentence about what it does"
+category = "Utilities"
+tags = ["wayland", "tui"]
+icon = "assets/icon.png"
+screenshot = "assets/screenshot.png"
+install = "yay -S my-app"
+```
+
+- Categories: `AI`, `Development`, `Education`, `Games`, `Graphics`, `Internet`, `Media`, `Office`, `System`, `Utilities`. freedesktop names such as `AudioVideo` work too. Anything else becomes `Community`.
+- Images are paths in your repository, or `https` URLs on GitHub.
+- `install` must be one line of at most 500 characters, without invisible characters. Otherwise it is ignored.
+
+An existing [`omastore.toml`](https://github.com/KitsuneForgering/OmaStore) is read the same way. If both files exist, `omarchy-app.toml` is used.
+
+### Install command
+
+Without an `install` field, the first of these that exists is used:
+
+1. The release file declared in `[linux.<arch>]` (OmaStore's format)
+2. A `.pkg.tar.*` package in the latest release
+3. An AppImage in the latest release
+4. `install.sh` at the repository root
+5. A Linux archive in the latest release
+6. `git clone`
+
+## What gets indexed
+
+| Found through | Condition |
+|---|---|
+| Topic `omarchy-app` or `omarchy-apps` | Always listed |
+| `omarchy-app.toml` or `omastore.toml` at the repository root | Always listed |
+| Topic `omarchy` or `omarchy-linux` | At least 10 stars, a Linux release, and not a theme, plugin or dotfiles |
+
+Forks, archived repositories and templates are skipped. Repositories that re-upload another app with the same manifest are dropped in favour of the one with most stars.
+
+To remove a repository or an account, add it to `blocklist.txt`.
+
+**Nobody reviews these apps.** Anyone can add the topic, and an install command can do anything. Read it before running it.
+
+## Command line
+
+`oma-hub` needs `curl` and `jq`.
+
+```sh
+mkdir -p ~/.local/bin && curl -fsSL https://davidkodar.github.io/oma-apps/oma-hub -o ~/.local/bin/oma-hub && chmod +x ~/.local/bin/oma-hub
+oma-hub search calendar
+oma-hub install t4t5/rencal
+```
+
+It shows the command and asks before running it.
+
+## Run your own
+
+1. Create a public repository with these files. Private repositories need a paid plan for Pages.
+2. **Settings → Actions → General → Workflow permissions**: choose **Read and write permissions**.
+3. **Settings → Pages**: choose **Deploy from a branch**, then `main` and `/ (root)`.
+4. **Actions → Crawl → Run workflow** for the first crawl.
+5. Change the address at the top of `oma-hub` and in this file.
+
+GitHub pauses scheduled workflows after 60 days without repository activity.
+
+## Develop
+
+Python 3.11 or later, no packages.
+
+```sh
+python3 -m http.server                               # preview at http://localhost:8000
+python3 -m unittest                                  # tests
+GITHUB_TOKEN=$(gh auth token) python3 crawler.py     # rebuild apps.json
+```

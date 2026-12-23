@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src data: https://github.com https://*.githubusercontent.com https://*.s3.amazonaws.com; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Community apps for Omarchy, indexed from GitHub every six hours.">
+  <title>Oma Apps: community apps for Omarchy</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%239ece6a' d='M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1z'/%3E%3Cpath fill='%237aa2f7' d='M9 9h6v6H9z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <h1>Oma Apps</h1>
+      <p id="stats">Community apps for Omarchy</p>
+    </div>
+    <button id="open-help" class="button" type="button">List your app</button>
+  </header>
+
+  <main>
+    <div class="controls">
+      <label class="search">
+        <span aria-hidden="true">&gt;</span>
+        <input id="search" type="search" placeholder="Search apps, authors, tags" aria-label="Search apps" autocomplete="off" spellcheck="false">
+        <kbd aria-hidden="true">/</kbd>
+      </label>
+      <select id="sort" aria-label="Sort apps">
+        <option value="stars">Most Stars</option>
+        <option value="updated">Recently Updated</option>
+        <option value="created">Newest</option>
+      </select>
+      <label class="check"><input id="listed" type="checkbox"> Listed by author</label>
+    </div>
+    <div id="categories" class="pills" role="group" aria-label="Category"></div>
+    <p id="result" class="result" role="status">Loading apps…</p>
+    <div id="grid" class="grid"></div>
+  </main>
+
+  <footer>
+    <p>Apps are indexed automatically and nobody has reviewed them. Read the install command and check the repository before you run it.</p>
+    <p>A community project, not affiliated with Omarchy.</p>
+  </footer>
+
+  <dialog id="help" aria-labelledby="help-title">
+    <div class="dialog-head">
+      <h2 id="help-title">How to list your app</h2>
+      <button id="close-help" class="button" type="button">Close</button>
+    </div>
+    <h3>1. Add the topic</h3>
+    <p>On your GitHub repository, click the gear next to <b>About</b> and add the topic <code>omarchy-app</code>. Your app appears after the next crawl, within about six hours.</p>
+    <h3>2. Add a manifest (optional)</h3>
+    <p>Put <code>omarchy-app.toml</code> at the root of your default branch to control what the card shows. Every field is optional.</p>
+    <pre id="snippet">name = "My App"
+tagline = "One sentence about what it does"
+category = "Utilities"
+tags = ["wayland", "tui"]
+icon = "assets/icon.png"
+screenshot = "assets/screenshot.png"
+install = "yay -S my-app"</pre>
+    <button class="button" type="button" data-copy="snippet">Copy manifest</button>
+    <p>Already have an <code>omastore.toml</code>? That works as it is.</p>
+    <h3>Use it from the terminal</h3>
+    <p>The optional <code>oma-hub</code> helper searches and installs from the same list.</p>
+    <pre id="cli"></pre>
+    <button class="button" type="button" data-copy="cli">Copy command</button>
+    <pre>oma-hub search calendar
+oma-hub show t4t5/rencal
+oma-hub install t4t5/rencal</pre>
+  </dialog>
+
+  <template id="card">
+    <article class="card">
+      <a class="shot" tabindex="-1" aria-hidden="true"><span></span></a>
+      <div class="body">
+        <div class="title"><h2><a></a></h2><span class="stars"></span></div>
+        <p class="byline">by <a class="author"></a></p>
+        <p class="description"></p>
+        <p class="meta"><span class="badge"></span><span class="updated"></span><span class="license"></span></p>
+        <p class="method"></p>
+        <div class="install"><code tabindex="0"></code><button class="button" type="button">Copy</button></div>
+      </div>
+    </article>
+  </template>
+  <script src="app.js"></script>
+</body>
+</html>

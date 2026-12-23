@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://github.com https://*.githubusercontent.com https://*.s3.amazonaws.com; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Sonix Studio for Omarchy: Oma Apps</title>
+  <meta name="description" content="A digital audio workstation for Linux: arrangement, piano roll, mixer, mastering chain and a modular patcher.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Oma Apps">
+  <meta property="og:title" content="Sonix Studio">
+  <meta property="og:description" content="A digital audio workstation for Linux: arrangement, piano roll, mixer, mastering chain and a modular patcher.">
+  <meta property="og:url" content="https://davidkodar.github.io/oma-apps/app/alexwest1981/sonix/">
+  <meta property="og:image" content="https://raw.githubusercontent.com/alexwest1981/sonix/HEAD/screenshots/01_tidslinje_arranger.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../../icon.svg">
+  <link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="button" href="../../../" data-back>← Back to apps</a>
+    <a class="logo" href="../../../">Oma Apps</a>
+  </header>
+  <main class="detail">
+    <div class="detail-head">
+      <img class="app-icon" src="https://raw.githubusercontent.com/alexwest1981/sonix/HEAD/assets/sonix.png" alt="">
+      <div>
+        <h1>Sonix Studio</h1>
+        <p class="byline">by <a href="https://github.com/alexwest1981">alexwest1981</a></p>
+      </div>
+    </div>
+    <p class="lead">A digital audio workstation for Linux: arrangement, piano roll, mixer, mastering chain and a modular patcher.</p>
+    <p class="actions"><a class="button primary" href="https://github.com/alexwest1981/sonix">View on GitHub</a>
+      <a class="button" href="https://github.com/alexwest1981/sonix#readme">Read the README</a>
+      <button class="button" type="button" data-share>Copy link</button></p>
+    <section>
+      <h2>Install</h2>
+      <p class="soft">Unpacks the release into ~/.local/opt and links the program into ~/.local/bin.</p>
+      <pre id="install" class="wrap">mkdir -p ~/.local/opt/sonix ~/.local/bin &amp;&amp; curl -fL https://github.com/alexwest1981/sonix/releases/download/v0.9.239/sonix-0.9.239-x86_64-unknown-linux-gnu.tar.gz | tar -xz -f - -C ~/.local/opt/sonix &amp;&amp; ln -sf ~/.local/opt/sonix/sonix-0.9.239-x86_64-unknown-linux-gnu/sonix ~/.local/bin/sonix</pre>
+      <button class="button" type="button" data-copy="install">Copy command</button>
+      <p>Then start it with <code>sonix</code>.</p>
+      <details><summary>On an ARM computer</summary><pre id="arm" class="wrap">mkdir -p ~/.local/opt/sonix ~/.local/bin &amp;&amp; curl -fL https://github.com/alexwest1981/sonix/releases/download/v0.9.239/sonix-0.9.239-aarch64-unknown-linux-gnu.tar.gz | tar -xz -f - -C ~/.local/opt/sonix &amp;&amp; ln -sf ~/.local/opt/sonix/sonix-0.9.239-aarch64-unknown-linux-gnu/sonix ~/.local/bin/sonix</pre><button class="button" type="button" data-copy="arm">Copy command</button></details>
+      <p class="soft">Nobody has reviewed this app. Check the repository before you run anything.</p>
+    </section>
+    <section>
+      <h2>Screenshots</h2>
+      <div class="gallery">
+        <a href="https://raw.githubusercontent.com/alexwest1981/sonix/HEAD/screenshots/01_tidslinje_arranger.png"><img src="https://raw.githubusercontent.com/alexwest1981/sonix/HEAD/screenshots/01_tidslinje_arranger.png" alt="Screenshot 1 of Sonix Studio" loading="lazy"></a>
+        <a href="https://raw.githubusercontent.com/alexwest1981/sonix/HEAD/screenshots/03_piano_roll.png"><img src="https://raw.githubusercontent.com/alexwest1981/sonix/HEAD/screenshots/03_piano_roll.png" alt="Screenshot 2 of Sonix Studio" loading="lazy"></a>
+        <a href="https://raw.githubusercontent.com/alexwest1981/sonix/HEAD/screenshots/06_effects_mixer.png"><img src="https://raw.githubusercontent.com/alexwest1981/sonix/HEAD/screenshots/06_effects_mixer.png" alt="Screenshot 3 of Sonix Studio" loading="lazy"></a>
+        <a href="https://raw.githubusercontent.com/alexwest1981/sonix/HEAD/screenshots/10_modular_patcher.png"><img src="https://raw.githubusercontent.com/alexwest1981/sonix/HEAD/screenshots/10_modular_patcher.png" alt="Screenshot 4 of Sonix Studio" loading="lazy"></a>
+        <a href="https://raw.githubusercontent.com/alexwest1981/sonix/HEAD/screenshots/25_dialog_modular_fx_rack.png"><img src="https://raw.githubusercontent.com/alexwest1981/sonix/HEAD/screenshots/25_dialog_modular_fx_rack.png" alt="Screenshot 5 of Sonix Studio" loading="lazy"></a>
+        <a href="https://raw.githubusercontent.com/alexwest1981/sonix/HEAD/screenshots/32_edison.png"><img src="https://raw.githubusercontent.com/alexwest1981/sonix/HEAD/screenshots/32_edison.png" alt="Screenshot 6 of Sonix Studio" loading="lazy"></a>
+      </div>
+    </section>
+    <section class="facts">
+      <h2>Details</h2>
+      <dl>
+        <dt>Last commit</dt><dd><span data-activity="2026-11-05T21:59:09Z"><time datetime="2026-11-05T21:59:09Z">2026-11-05</time></span></dd>
+        <dt>Latest release</dt><dd>v0.9.239 <time datetime="2026-11-05T09:41:07Z">2026-11-05</time></dd>
+        <dt>Project started</dt><dd><time datetime="2026-09-05T19:44:33Z">2026-09-05</time></dd>
+        <dt>Stars</dt><dd>14</dd>
+        <dt>Category</dt><dd>Media</dd>
+        <dt>License</dt><dd>GPL-3.0</dd>
+        <dt>Listed by</dt><dd>The author</dd>
+        <dt>Tags</dt><dd>audio, clap, daw, egui, music-production, rust, signal-processing, vst3, linux, omarchy, appimage, fl-studio</dd>
+      </dl>
+    </section>
+  </main>
+  <script src="../../../common.js"></script>
+  <script src="../../../detail.js"></script>
+</body>
+</html>

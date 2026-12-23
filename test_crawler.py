@@ -76,28 +76,64 @@ class Install(unittest.TestCase):
                         "tool-1.2-1-x86_64.pkg.tar.zst.sig")
         self.assertEqual(self.install(latestRelease=files)[1], "package")
         self.assertEqual(self.install(latestRelease=files, manifest={"install": "yay -S tool"}),
-                         ("yay -S tool", "custom"))
+                         ("yay -S tool", "custom", ""))
         self.assertEqual(self.install(installer={"byteSize": 1})[1], "script")
 
     def test_declared_asset_and_exec(self):
         manifest = {"linux": {"amd64": {"asset": "tool-{version}.tar.gz", "exec": "tool-{version}/bin/tool"}}}
-        command, method = self.install(latestRelease=release("tool-1.2.tar.gz"), manifest=manifest)
+        command, method, run = self.install(latestRelease=release("tool-1.2.tar.gz"), manifest=manifest)
         self.assertEqual(method, "archive")
         self.assertTrue(command.endswith("ln -sf ~/.local/opt/tool/tool-1.2/bin/tool ~/.local/bin/tool"))
 
     def test_exec_cannot_inject_or_escape(self):
         for binary in ("../../x", "a; rm -rf ~", "$(id)"):
             manifest = {"linux": {"x86_64": {"asset": "t.tar.gz", "exec": binary}}}
-            command, _ = self.install(latestRelease=release("t.tar.gz"), manifest=manifest)
+            command, *_ = self.install(latestRelease=release("t.tar.gz"), manifest=manifest)
             self.assertNotIn("ln -sf", command)
 
     def test_wrong_architecture_is_not_offered(self):
         files = release("tool-x86_64.AppImage")
         self.assertEqual(self.install("aarch64", latestRelease=files)[1], "source")
+        files = release("tool-linux-386.tar.gz", "tool-linux-x86.tar.gz", "tool-linux-amd64.tar.gz")
+        self.assertIn("tool-linux-amd64", self.install(latestRelease=files)[0])
+        self.assertIn("x86_64", self.install(latestRelease=release("tool-x86_64-linux.tar.gz"))[0])
 
     def test_commands_that_hide_something_are_refused(self):
         for command in ("yay -S a\nrm -rf ~", "yay -S a\u202e", "yay\u200b -S a", "x" * 501, 7):
             self.assertEqual(crawler.safe_command(command), "")
+
+
+class Programs(unittest.TestCase):
+    def pick(self, repo_name, *files):
+        return crawler.pick_program("\n".join(
+            f"{mode} u/g 10 2026-01-01 00:00 {path}" for mode, path in files), repo_name)
+
+    def test_finds_the_program(self):
+        x, plain = "-rwxr-xr-x", "-rw-r--r--"
+        self.assertEqual(self.pick("omarchy-tool", (x, "./t/lib/libx.so.1"), (x, "./t/install.sh"),
+                                   (x, "./t/lib/tool"), (x, "./t/bin/tool")), ["t/bin/tool", "tool"])
+        self.assertEqual(self.pick("tool", (x, "tool-linux-x86_64"), (x, "helper")), ["tool-linux-x86_64", "tool"])
+        self.assertEqual(self.pick("suite", (x, "one")), ["one", "one"])
+        self.assertEqual(self.pick("suite", (x, "suite-install")), [])
+        self.assertEqual(self.pick("suite", (x, "one"), (x, "two")), [])
+        self.assertEqual(self.pick("tool", (plain, "tool"), (x, "../tool"), (x, "a;b/tool")), [])
+
+    def test_archive_is_ready_only_with_a_program(self):
+        files = release("tool-linux-x86_64.tar.gz")
+        url = files["releaseAssets"]["nodes"][0]["downloadUrl"]
+        listed = repo(latestRelease=files, manifest0={"text": ""})
+        self.assertFalse(crawler.build_entry(listed)["ready"])
+        with mock.patch.dict(crawler.programs, {url: ["bin/git", "git"]}):
+            entry = crawler.build_entry(listed)
+        self.assertTrue(entry["ready"])
+        self.assertEqual(entry["run"], "git-app")  # never shadows the real git
+
+
+class Pages(unittest.TestCase):
+    def test_strangers_text_is_escaped(self):
+        nasty = '"><script>alert(1)</script>'
+        entry = crawler.build_entry(repo(description=nasty, manifest0={"text": f"name = '{nasty}'\ninstall = '{nasty}'"}))
+        self.assertNotIn("<script>alert", crawler.pages.render(entry))
 
 
 class RateLimit(unittest.TestCase):
@@ -129,7 +165,7 @@ class Images(unittest.TestCase):
     def test_readme_skips_badges_and_logos(self):
         text = ('![CI](https://github.com/ann/tool/workflows/ci/badge.png)\n<img src="logo.png">\n'
                 '<!-- ![old](old-screenshot.png) -->\n![x](pic.png)\n<img alt="Screenshot" src="a.png">')
-        self.assertTrue(crawler.readme_screenshot(repo(readme0={"text": text})).endswith("/HEAD/a.png"))
+        self.assertTrue(crawler.readme_screenshots(repo(readme0={"text": text}))[0].endswith("/HEAD/a.png"))
 
 
 if __name__ == "__main__":

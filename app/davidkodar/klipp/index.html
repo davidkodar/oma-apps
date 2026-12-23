@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://github.com https://*.githubusercontent.com https://*.s3.amazonaws.com; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>klipp for Omarchy: Oma Apps</title>
+  <meta name="description" content="A native Linux video editor in Rust: magnetic timeline, colour grading in linear light with HDR export, GPU rendering on Vulkan, node-based compositing, titles and motion templates, and an MCP server so AI agents can edit alongside you. GPL-3.0.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Oma Apps">
+  <meta property="og:title" content="klipp">
+  <meta property="og:description" content="A native Linux video editor in Rust: magnetic timeline, colour grading in linear light with HDR export, GPU rendering on Vulkan, node-based compositing, titles and motion templates, and an MCP server so AI agents can edit alongside you. GPL-3.0.">
+  <meta property="og:url" content="https://davidkodar.github.io/oma-apps/app/davidkodar/klipp/">
+  <meta property="og:image" content="https://raw.githubusercontent.com/davidkodar/klipp/HEAD/assets/screenshots/01-edit.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../../icon.svg">
+  <link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="button" href="../../../" data-back>← Back to apps</a>
+    <a class="logo" href="../../../">Oma Apps</a>
+  </header>
+  <main class="detail">
+    <div class="detail-head">
+      <img class="app-icon" src="https://raw.githubusercontent.com/davidkodar/klipp/HEAD/assets/branding/klipp-refined/klipp-icon-512.png" alt="">
+      <div>
+        <h1>klipp</h1>
+        <p class="byline">by <a href="https://github.com/davidkodar">davidkodar</a></p>
+      </div>
+    </div>
+    <p class="lead">A native Linux video editor in Rust: magnetic timeline, colour grading in linear light with HDR export, GPU rendering on Vulkan, node-based compositing, titles and motion templates, and an MCP server so AI agents can edit alongside you. GPL-3.0.</p>
+    <p class="actions"><a class="button primary" href="https://github.com/davidkodar/klipp">View on GitHub</a>
+      <a class="button" href="https://github.com/davidkodar/klipp#readme">Read the README</a>
+      <button class="button" type="button" data-share>Copy link</button></p>
+    <section>
+      <h2>Install</h2>
+      <p class="soft">Installs the release package with pacman. It asks for your password.</p>
+      <pre id="install" class="wrap">curl -fL https://github.com/davidkodar/klipp/releases/download/v0.3.6/klipp-0.3.6-1-x86_64.pkg.tar.zst -o ~/.cache/klipp-0.3.6-1-x86_64.pkg.tar.zst &amp;&amp; sudo pacman -U ~/.cache/klipp-0.3.6-1-x86_64.pkg.tar.zst</pre>
+      <button class="button" type="button" data-copy="install">Copy command</button>
+      <details><summary>On an ARM computer</summary><pre id="arm" class="wrap">curl -fL https://github.com/davidkodar/klipp/releases/download/v0.3.6/klipp-0.3.6-1-aarch64.pkg.tar.xz -o ~/.cache/klipp-0.3.6-1-aarch64.pkg.tar.xz &amp;&amp; sudo pacman -U ~/.cache/klipp-0.3.6-1-aarch64.pkg.tar.xz</pre><button class="button" type="button" data-copy="arm">Copy command</button></details>
+      <p class="soft">Nobody has reviewed this app. Check the repository before you run anything.</p>
+    </section>
+    <section>
+      <h2>Screenshots</h2>
+      <div class="gallery">
+        <a href="https://raw.githubusercontent.com/davidkodar/klipp/HEAD/assets/screenshots/01-edit.png"><img src="https://raw.githubusercontent.com/davidkodar/klipp/HEAD/assets/screenshots/01-edit.png" alt="Screenshot 1 of klipp" loading="lazy"></a>
+        <a href="https://raw.githubusercontent.com/davidkodar/klipp/HEAD/assets/screenshots/02-colour.png"><img src="https://raw.githubusercontent.com/davidkodar/klipp/HEAD/assets/screenshots/02-colour.png" alt="Screenshot 2 of klipp" loading="lazy"></a>
+        <a href="https://raw.githubusercontent.com/davidkodar/klipp/HEAD/assets/screenshots/03-nodes.png"><img src="https://raw.githubusercontent.com/davidkodar/klipp/HEAD/assets/screenshots/03-nodes.png" alt="Screenshot 3 of klipp" loading="lazy"></a>
+        <a href="https://raw.githubusercontent.com/davidkodar/klipp/HEAD/assets/screenshots/04-library-titles.png"><img src="https://raw.githubusercontent.com/davidkodar/klipp/HEAD/assets/screenshots/04-library-titles.png" alt="Screenshot 4 of klipp" loading="lazy"></a>
+        <a href="https://raw.githubusercontent.com/davidkodar/klipp/HEAD/assets/screenshots/05-sound.png"><img src="https://raw.githubusercontent.com/davidkodar/klipp/HEAD/assets/screenshots/05-sound.png" alt="Screenshot 5 of klipp" loading="lazy"></a>
+      </div>
+    </section>
+    <section class="facts">
+      <h2>Details</h2>
+      <dl>
+        <dt>Last commit</dt><dd><span data-activity="2026-11-30T23:18:56Z"><time datetime="2026-11-30T23:18:56Z">2026-11-30</time></span></dd>
+        <dt>Latest release</dt><dd>v0.3.6 <time datetime="2026-11-11T06:33:27Z">2026-11-11</time></dd>
+        <dt>Project started</dt><dd><time datetime="2026-03-06T19:58:30Z">2026-03-06</time></dd>
+        <dt>Stars</dt><dd>8</dd>
+        <dt>Category</dt><dd>Media</dd>
+        <dt>License</dt><dd>GPL-3.0</dd>
+        <dt>Listed by</dt><dd>The author</dd>
+        <dt>Tags</dt><dd>arch-linux, color-grading, gpl3, linux, mcp, nle, rust, video-editing, video-editor, vulkan, wayland, wgpu</dd>
+      </dl>
+    </section>
+  </main>
+  <script src="../../../common.js"></script>
+  <script src="../../../detail.js"></script>
+</body>
+</html>

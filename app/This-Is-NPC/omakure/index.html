@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://github.com https://*.githubusercontent.com https://*.s3.amazonaws.com; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>omakure for Omarchy: Oma Apps</title>
+  <meta name="description" content="Self-hosted remote operations layer for managing a fleet of computers over a secure peer-to-peer mesh">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Oma Apps">
+  <meta property="og:title" content="omakure">
+  <meta property="og:description" content="Self-hosted remote operations layer for managing a fleet of computers over a secure peer-to-peer mesh">
+  <meta property="og:url" content="https://davidkodar.github.io/oma-apps/app/This-Is-NPC/omakure/">
+  <link rel="icon" href="../../../icon.svg">
+  <link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="button" href="../../../" data-back>← Back to apps</a>
+    <a class="logo" href="../../../">Oma Apps</a>
+  </header>
+  <main class="detail">
+    <div class="detail-head">
+      
+      <div>
+        <h1>omakure</h1>
+        <p class="byline">by <a href="https://github.com/This-Is-NPC">This-Is-NPC</a></p>
+      </div>
+    </div>
+    <p class="lead">Self-hosted remote operations layer for managing a fleet of computers over a secure peer-to-peer mesh</p>
+    <p class="actions"><a class="button primary" href="https://github.com/This-Is-NPC/omakure">View on GitHub</a>
+      <a class="button" href="https://github.com/This-Is-NPC/omakure#readme">Read the README</a>
+      <button class="button" type="button" data-share>Copy link</button></p>
+    <section>
+      <h2>Install</h2>
+      <p class="soft">Unpacks the release into ~/.local/opt and links the program into ~/.local/bin.</p>
+      <pre id="install" class="wrap">mkdir -p ~/.local/opt/omakure ~/.local/bin &amp;&amp; curl -fL https://github.com/This-Is-NPC/omakure/releases/download/v0.4.7/omakure-v0.4.7-linux-x86_64.tar.gz | tar -xz -f - -C ~/.local/opt/omakure &amp;&amp; ln -sf ~/.local/opt/omakure/omakure ~/.local/bin/omakure</pre>
+      <button class="button" type="button" data-copy="install">Copy command</button>
+      <p>Then start it with <code>omakure</code>.</p>
+      <details><summary>On an ARM computer</summary><pre id="arm" class="wrap">mkdir -p ~/.local/opt/omakure ~/.local/bin &amp;&amp; curl -fL https://github.com/This-Is-NPC/omakure/releases/download/v0.4.7/omakure-v0.4.7-linux-aarch64.tar.gz | tar -xz -f - -C ~/.local/opt/omakure &amp;&amp; ln -sf ~/.local/opt/omakure/omakure ~/.local/bin/omakure</pre><button class="button" type="button" data-copy="arm">Copy command</button></details>
+      <p class="soft">Nobody has reviewed this app. Check the repository before you run anything.</p>
+    </section>
+    <section class="facts">
+      <h2>Details</h2>
+      <dl>
+        <dt>Last commit</dt><dd><span data-activity="2026-10-02T16:02:26Z"><time datetime="2026-10-02T16:02:26Z">2026-10-02</time></span></dd>
+        <dt>Latest release</dt><dd>v0.4.7 <time datetime="2026-10-02T16:10:02Z">2026-10-02</time></dd>
+        <dt>Project started</dt><dd><time datetime="2025-12-30T21:55:00Z">2025-12-30</time></dd>
+        <dt>Stars</dt><dd>1</dd>
+        <dt>Category</dt><dd>Community</dd>
+        <dt>License</dt><dd>MIT</dd>
+        <dt>Listed by</dt><dd>The author</dd>
+        <dt>Tags</dt><dd>descentralized, mdm, mesh, omarchy-app, p2p</dd>
+      </dl>
+    </section>
+  </main>
+  <script src="../../../common.js"></script>
+  <script src="../../../detail.js"></script>
+</body>
+</html>

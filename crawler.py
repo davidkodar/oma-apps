@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build apps.json and stats.json from public GitHub repositories.
+"""Build apps.json, stats.json and a page per app from public GitHub repositories.
 
 Two ways in:
 
@@ -16,7 +16,10 @@ import json
 import os
 import re
 import shlex
+import shutil
+import subprocess
 import sys
+import tempfile
 import time
 import tomllib
 import unicodedata
@@ -28,9 +31,12 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path, PurePosixPath
 
+import pages
+
 ROOT = Path(__file__).resolve().parent
 API = "https://api.github.com"
 MAX_WAIT = 900  # seconds spent on rate limits per crawl, well under the job timeout
+MAX_CODE_WAIT = 120  # code search often stays closed to the Actions token, so give up early
 waited = 0.0
 
 LISTED_TOPICS = ("omarchy-app", "omarchy-apps")
@@ -82,7 +88,17 @@ ARCHES = {
     "x86_64": re.compile(r"x86[_-]64|amd64|x64", re.I),
     "aarch64": re.compile(r"aarch64|arm64", re.I),
 }
-OTHER_ARCH = re.compile(r"i[36]86|armv\d|armhf|riscv|ppc64|s390", re.I)
+# Linking a downloaded program under one of these names would shadow the real one.
+RESERVED = set("sudo su ssh scp git ls cat cp mv rm cd sh bash zsh fish env python python3 node npm "
+               "curl wget tar pacman yay systemctl top ps kill find grep sed awk vim nvim nano code "
+               "man less make gcc cargo docker test which open oma-hub omarchy".split())
+MAX_ARCHIVE = 400_000_000  # bytes; larger archives are not looked into
+NOT_PROGRAM = re.compile(r"\.(so[\d.]*|sh|py|js|desktop|svg|png|txt|md|json|toml|service|dll|exe|a|o|1)$|(un)?install(er)?$|setup$", re.I)
+
+# Download URL -> [path of the program in the archive, command name], or [] if unclear.
+programs = {}
+
+OTHER_ARCH = re.compile(r"i[36]86|[-_.](386|x86|32-?bit)(?![-_]?64)|x86[-_]32|armv\d|armhf|riscv|ppc64|s390", re.I)
 OTHER_OS = re.compile(r"darwin|macos|osx|apple|windows|win(?:32|64)|freebsd|android|\.exe", re.I)
 
 
@@ -92,7 +108,7 @@ class GitHubError(Exception):
 
 # --- GitHub ------------------------------------------------------------------
 
-def request(path, payload=None, attempts=5):
+def request(path, payload=None, attempts=5, max_wait=MAX_WAIT):
     """Call the API as JSON, waiting out rate limits and retrying brief faults."""
     global waited
     headers = {
@@ -120,7 +136,7 @@ def request(path, payload=None, attempts=5):
                     wait = int(error.headers["X-RateLimit-Reset"]) - time.time() + 1
                 else:
                     wait = 60
-                if waited + wait > MAX_WAIT:
+                if waited + wait > max_wait:
                     break
             elif error.code < 500:
                 break
@@ -139,7 +155,8 @@ def search(kind, query, **extra):
     seen = 0
     for page in range(1, 11):
         params = urllib.parse.urlencode({"q": query, "per_page": 100, "page": page, **extra})
-        data = request(f"/search/{kind}?{params}")
+        data = request(f"/search/{kind}?{params}",
+                       max_wait=MAX_CODE_WAIT if kind == "code" else MAX_WAIT)
         if data.get("incomplete_results"):
             print(f"  warning: partial results for {query!r}", file=sys.stderr)
         yield from data["items"]
@@ -153,9 +170,10 @@ query($ids: [ID!]!) { nodes(ids: $ids) { ... on Repository {
   id nameWithOwner name description url homepageUrl
   isFork isArchived isDisabled isPrivate isTemplate
   stargazerCount pushedAt createdAt
+  defaultBranchRef { target { ... on Commit { committedDate } } }
   owner { login } licenseInfo { spdxId name }
   repositoryTopics(first: 20) { nodes { topic { name } } }
-  latestRelease { tagName releaseAssets(first: 100) { nodes { name downloadUrl } } }
+  latestRelease { tagName publishedAt releaseAssets(first: 100) { nodes { name downloadUrl size } } }
   installer: object(expression: "HEAD:install.sh") { ... on Blob { byteSize } }
   manifest0: object(expression: "HEAD:omarchy-app.toml") { ... on Blob { text } }
   manifest1: object(expression: "HEAD:omastore.toml") { ... on Blob { text } }
@@ -228,7 +246,8 @@ def image_url(value, repo):
     return raw + urllib.parse.quote(path)
 
 
-def readme_screenshot(repo):
+def readme_screenshots(repo):
+    """Likely screenshots from the README, best first."""
     text = next((repo[k]["text"] for k in ("readme0", "readme1")
                  if repo.get(k) and repo[k].get("text")), "")
     text = re.sub(r"<!--.*?-->", "", text, flags=re.S)
@@ -248,7 +267,7 @@ def readme_screenshot(repo):
             found.append((url, f"{alt} {path}"))
     shots = [u for u, label in found if SHOT.search(label) and not LOGO.search(label)]
     plain = [u for u, label in found if not LOGO.search(label)]
-    return next(iter(shots or plain), "")
+    return list(dict.fromkeys(shots or plain[:1]))
 
 
 def pick_category(manifest, topics):
@@ -317,44 +336,135 @@ def pick_asset(repo, manifest, arch):
     return next(iter(fits), None), False
 
 
+def tar_flag(name):
+    return {"xz": "J", "zst": " --zstd", "bz2": "j"}.get(name.rsplit(".", 1)[-1].lower(), "z")
+
+
+def pick_program(listing, repo_name):
+    """Find the app's program in `tar -tv` output: [path, command name] or []."""
+    found = []
+    for line in listing.splitlines():
+        parts = line.split(None, 5)
+        if len(parts) == 6 and re.match(r"-..x", parts[0]):
+            path = parts[5].removeprefix("./")
+            if re.fullmatch(r"[\w.+-][\w./+-]*", path) and ".." not in path and not NOT_PROGRAM.search(path):
+                found.append(path)
+    base = re.sub(r"\.\w+$", "", repo_name.lower())
+    wanted = list(dict.fromkeys((base, re.sub(r"^omarchy[-_]|[-_](omarchy|linux|gpui|cli)$", "", base))))
+    for name in wanted:
+        exact = [p for p in found if PurePosixPath(p).name.lower() == name]
+        if exact:
+            best = min(exact, key=lambda p: ("bin" not in p.split("/")[:-1], p.count("/"), p))
+            return [best, PurePosixPath(best).name]
+        suffixed = [p for p in found if re.match(re.escape(name) + r"[-_](v?\d|linux|x86|aarch|arm|amd)",
+                                                 PurePosixPath(p).name.lower())]
+        if len(suffixed) == 1:
+            return [suffixed[0], name]
+    return [found[0], PurePosixPath(found[0]).name] if len(found) == 1 else []
+
+
+def inspect_archive(asset, repo_name):
+    """List an archive while downloading it. Nothing is unpacked or run."""
+    if asset["size"] > MAX_ARCHIVE:
+        return []
+    command = ["tar", *f"-tv{tar_flag(asset['name'])}".split(), "-f", "-"]
+    with tempfile.TemporaryFile("w+", errors="replace") as listing:
+        tar = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=listing,
+                               stderr=subprocess.DEVNULL, env={**os.environ, "LC_ALL": "C"})
+        try:
+            with urllib.request.urlopen(asset["downloadUrl"], timeout=60) as response:
+                shutil.copyfileobj(response, tar.stdin, 1 << 20)
+        except BrokenPipeError:
+            pass  # tar gave up on a damaged archive; its exit status says so
+        except BaseException:
+            tar.kill()
+            raise
+        finally:
+            try:
+                tar.stdin.close()
+            except BrokenPipeError:
+                pass
+            status = tar.wait()
+        listing.seek(0)
+        return pick_program(listing.read(), repo_name) if status == 0 else []
+
+
+def inspect_archives(repos):
+    """Fill `programs` for archives whose manifest does not name the program."""
+    todo = {}
+    for repo in repos:
+        manifest = read_manifest(repo)[1]
+        for arch in ARCHES:
+            asset, _ = pick_asset(repo, manifest, arch)
+            if (asset and asset_type(asset["name"]) == "archive" and asset["downloadUrl"] not in programs
+                    and install_for(repo, manifest, arch)[1] == "archive"
+                    and not linux_table(manifest, arch).get("exec")):
+                todo[asset["downloadUrl"]] = (asset, repo["name"])
+
+    def look(item):
+        try:
+            return inspect_archive(*item)
+        except (OSError, urllib.error.URLError) as error:
+            print(f"  could not read {item[0]['name']}: {error}", file=sys.stderr)
+            return None  # try again next time
+
+    with ThreadPoolExecutor(6) as pool:
+        for url, result in zip(todo, pool.map(look, todo.values())):
+            if result is not None:
+                programs[url] = result
+    print(f"archives inspected: {len(todo)}")
+
+
+def command_name(name):
+    return f"{name}-app" if name.lower() in RESERVED else name
+
+
 def asset_command(asset, repo, manifest, arch):
+    """Return (install command, name to run it by or "")."""
     slug = re.sub(r"[^a-z0-9._-]+", "-", repo["name"].lower()).strip("-.") or "app"
     url, name, kind = asset["downloadUrl"], asset["name"], asset_type(asset["name"])
     if kind == "package":
         # Not `pacman -U <url>`: pacman demands signatures for remote files.
         return (f"curl -fL {shlex.quote(url)} -o ~/.cache/{shlex.quote(name)}"
-                f" && sudo pacman -U ~/.cache/{shlex.quote(name)}")
+                f" && sudo pacman -U ~/.cache/{shlex.quote(name)}"), ""
     if kind == "appimage":
-        return (f"mkdir -p ~/.local/bin && curl -fL {shlex.quote(url)} -o ~/.local/bin/{slug}"
-                f" && chmod +x ~/.local/bin/{slug}")
-    flag = {"xz": "J", "zst": " --zstd", "bz2": "j"}.get(name.rsplit(".", 1)[-1].lower(), "z")
+        run = command_name(slug)
+        return (f"mkdir -p ~/.local/bin && curl -fL {shlex.quote(url)} -o ~/.local/bin/{run}"
+                f" && chmod +x ~/.local/bin/{run}"), run
     command = (f"mkdir -p ~/.local/opt/{slug} ~/.local/bin && curl -fL {shlex.quote(url)}"
-               f" | tar -x{flag} -f - -C ~/.local/opt/{slug}")
+               f" | tar -x{tar_flag(name)} -f - -C ~/.local/opt/{slug}")
     table = linux_table(manifest, arch)
     binary = table.get("exec")
     if isinstance(binary, str):
         version = re.sub(r"^\D*(?=\d)", "", repo["latestRelease"]["tagName"])
         binary = binary.replace("{version}", version).replace("{tag}", repo["latestRelease"]["tagName"])
-        if re.fullmatch(r"[\w.+-][\w./+-]*", binary) and ".." not in binary:
-            command += f" && ln -sf ~/.local/opt/{slug}/{binary} ~/.local/bin/{PurePosixPath(binary).name}"
-    return command
+        safe = re.fullmatch(r"[\w.+-][\w./+-]*", binary) and ".." not in binary
+        program = [binary, PurePosixPath(binary).name] if safe else []
+    else:
+        program = programs.get(url)
+    if not program:
+        return command, ""
+    run = command_name(program[1])
+    return f"{command} && ln -sf ~/.local/opt/{slug}/{program[0]} ~/.local/bin/{run}", run
 
 
 def install_for(repo, manifest, arch):
-    """Return (command, method) for one architecture."""
+    """Return (command, method, name to run it by) for one architecture."""
     declared = safe_command(manifest.get("install"))
     if declared:
-        return declared, "custom"
+        return declared, "custom", ""
     asset, by_author = pick_asset(repo, manifest, arch)
     kind = asset_type(asset["name"]) if asset else ""
     if asset and (by_author or kind != "archive"):
-        return asset_command(asset, repo, manifest, arch), kind
+        command, run = asset_command(asset, repo, manifest, arch)
+        return command, kind, run
     if repo.get("installer"):
         url = f"https://raw.githubusercontent.com/{repo['nameWithOwner']}/HEAD/install.sh"
-        return f"curl -fsSL {url} | bash", "script"
+        return f"curl -fsSL {url} | bash", "script", ""
     if asset:
-        return asset_command(asset, repo, manifest, arch), kind
-    return f"git clone {repo['url']}.git", "source"
+        command, run = asset_command(asset, repo, manifest, arch)
+        return command, kind, run
+    return f"git clone {repo['url']}.git", "source", ""
 
 
 # --- Catalog -----------------------------------------------------------------
@@ -385,8 +495,8 @@ def build_entry(repo):
     if str(manifest.get("kind", "app")).lower() in NOT_APP_KINDS:
         return None
 
-    install, method = install_for(repo, manifest, "x86_64")
-    install_arm, method_arm = install_for(repo, manifest, "aarch64")
+    install, method, run = install_for(repo, manifest, "x86_64")
+    install_arm, method_arm, _ = install_for(repo, manifest, "aarch64")
     listed = bool(source) or any(t in topics for t in LISTED_TOPICS)
     if not listed:
         released = {"package", "appimage", "archive"} & {method, method_arm}
@@ -399,6 +509,9 @@ def build_entry(repo):
     shots = manifest.get("screenshot") or manifest.get("screenshots") or []
     shots = [shots] if isinstance(shots, str) else shots if isinstance(shots, list) else []
     shots = [url for url in (image_url(s, repo) for s in shots) if url]
+    shots = (shots or readme_screenshots(repo))[:6]
+    branch = repo.get("defaultBranchRef") or {}
+    committed = (branch.get("target") or {}).get("committedDate")
     tags = manifest.get("tags")
     tags = [clean(t, 30) for t in tags if clean(t, 30)] if isinstance(tags, list) else []
     licence = repo.get("licenseInfo") or {}
@@ -413,16 +526,21 @@ def build_entry(repo):
         "author": clean(manifest.get("author"), 60) or repo["owner"]["login"],
         "owner": repo["owner"]["login"],
         "stars": repo["stargazerCount"],
-        "updated": repo["pushedAt"] or repo["createdAt"],
+        # The default branch, not pushedAt: that one also counts bots' side branches.
+        "updated": committed or repo["pushedAt"] or repo["createdAt"],
         "created": repo["createdAt"],
         "repo_url": repo["url"],
         "license": clean(manifest.get("license"), 40)
                    or (spdx if spdx and spdx != "NOASSERTION" else ""),
+        "released": (repo.get("latestRelease") or {}).get("publishedAt") or "",
         "version": clean((repo.get("latestRelease") or {}).get("tagName"), 40),
         "icon": image_url(manifest.get("icon"), repo),
-        "screenshot": next(iter(shots), "") or readme_screenshot(repo),
+        "screenshots": shots,
         "install": install,
         "install_method": method,
+        "run": run,
+        # False when following the command does not leave a program to start.
+        "ready": method != "source" and not (method == "archive" and not run),
         "listed": listed,
         "manifest": source,
     }
@@ -463,6 +581,7 @@ def main():
     if not os.environ.get("GITHUB_TOKEN"):
         sys.exit("Set GITHUB_TOKEN first, e.g. GITHUB_TOKEN=$(gh auth token) python3 crawler.py")
     previous = read_json("apps.json", [])
+    programs.update(read_json("archives.json", {}))
     blocked = {line.split("#")[0].strip().lower()
                for line in (ROOT / "blocklist.txt").read_text().splitlines()} - {""}
     ids = {}
@@ -477,7 +596,7 @@ def main():
         ids.update((h["node_id"], h["full_name"]) for h in hits)
         print(f"topic {topic}: {len(hits)}")
 
-    for name in MANIFESTS:
+    for name in reversed(MANIFESTS):  # the common one first, while there is quota
         try:
             hits = [h for h in search("code", f"filename:{name} path:/") if h["path"] == name]
         except GitHubError as error:
@@ -497,27 +616,37 @@ def main():
                 print(f"  {app['id']} is gone: {error}", file=sys.stderr)
 
     repos = {r["nameWithOwner"]: r for r in fetch_details(list(ids))}
-    entries = []
-    for name, repo in repos.items():
-        if name.lower() in blocked or repo["owner"]["login"].lower() in blocked:
-            continue
-        entry = build_entry(repo)
-        if entry:
-            entries.append(entry)
+    repos = {name: repo for name, repo in repos.items()
+             if name.lower() not in blocked and repo["owner"]["login"].lower() not in blocked}
+    entries = [entry for entry in map(build_entry, repos.values()) if entry]
     apps, copies = drop_copies(entries, repos)
+    inspect_archives([repos[app["id"]] for app in apps])
+    apps = [build_entry(repos[app["id"]]) for app in apps]
+
+    # When an app joined the catalog. The first crawl has nothing better than its creation date.
+    before = {app["id"]: app for app in previous}
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+    for app in apps:
+        old = before.get(app["id"])
+        app["added"] = old.get("added", app["created"]) if old or not previous else now
     for copy in copies:
         print(f"  skipped {copy}")
     apps.sort(key=lambda a: (-a["stars"], a["id"].lower()))
 
     if len(apps) < len(previous) / 2:
         sys.exit(f"Refusing to shrink the catalog from {len(previous)} to {len(apps)} apps.")
+    urls = {a["downloadUrl"] for app in apps
+            for a in (repos[app["id"]].get("latestRelease") or {"releaseAssets": {"nodes": []}})["releaseAssets"]["nodes"]}
+    kept = {url: programs[url] for url in sorted(programs) if url in urls}
+    (ROOT / "archives.json").write_text(json.dumps(kept, indent=2) + "\n")
+    pages.write(ROOT, apps)
     if apps == previous:
         print("No changes.")
         return
     stats = {
         "total": len(apps),
         "listed": sum(a["listed"] for a in apps),
-        "last_updated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "last_updated": now,
         "categories": dict(Counter(a["category"] for a in apps).most_common()),
     }
     for name, data in (("apps.json", apps), ("stats.json", stats)):

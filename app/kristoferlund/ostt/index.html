@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://github.com https://*.githubusercontent.com https://*.s3.amazonaws.com; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>ostt for Omarchy: Oma Apps</title>
+  <meta name="description" content="Open source voice-to-text for the terminal. Record from a hotkey, transcribe with any provider, pipe to AI or shell commands.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Oma Apps">
+  <meta property="og:title" content="ostt">
+  <meta property="og:description" content="Open source voice-to-text for the terminal. Record from a hotkey, transcribe with any provider, pipe to AI or shell commands.">
+  <meta property="og:url" content="https://davidkodar.github.io/oma-apps/app/kristoferlund/ostt/">
+  <link rel="icon" href="../../../icon.svg">
+  <link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="button" href="../../../" data-back>← Back to apps</a>
+    <a class="logo" href="../../../">Oma Apps</a>
+  </header>
+  <main class="detail">
+    <div class="detail-head">
+      
+      <div>
+        <h1>ostt</h1>
+        <p class="byline">by <a href="https://github.com/kristoferlund">kristoferlund</a></p>
+      </div>
+    </div>
+    <p class="lead">Open source voice-to-text for the terminal. Record from a hotkey, transcribe with any provider, pipe to AI or shell commands.</p>
+    <p class="actions"><a class="button primary" href="https://github.com/kristoferlund/ostt">View on GitHub</a>
+      <a class="button" href="https://github.com/kristoferlund/ostt#readme">Read the README</a>
+      <button class="button" type="button" data-share>Copy link</button></p>
+    <section>
+      <h2>Install</h2>
+      <p class="soft">Unpacks the release into ~/.local/opt and links the program into ~/.local/bin.</p>
+      <pre id="install" class="wrap">mkdir -p ~/.local/opt/ostt ~/.local/bin &amp;&amp; curl -fL https://github.com/kristoferlund/ostt/releases/download/v0.0.40/ostt-x86_64-unknown-linux-gnu.tar.gz | tar -xz -f - -C ~/.local/opt/ostt &amp;&amp; ln -sf ~/.local/opt/ostt/ostt-x86_64-unknown-linux-gnu/ostt ~/.local/bin/ostt</pre>
+      <button class="button" type="button" data-copy="install">Copy command</button>
+      <p>Then start it with <code>ostt</code>.</p>
+      <details><summary>On an ARM computer</summary><pre id="arm" class="wrap">mkdir -p ~/.local/opt/ostt ~/.local/bin &amp;&amp; curl -fL https://github.com/kristoferlund/ostt/releases/download/v0.0.40/ostt-aarch64-unknown-linux-gnu.tar.gz | tar -xz -f - -C ~/.local/opt/ostt &amp;&amp; ln -sf ~/.local/opt/ostt/ostt-aarch64-unknown-linux-gnu/ostt ~/.local/bin/ostt</pre><button class="button" type="button" data-copy="arm">Copy command</button></details>
+      <p class="soft">Nobody has reviewed this app. Check the repository before you run anything.</p>
+    </section>
+    <section class="facts">
+      <h2>Details</h2>
+      <dl>
+        <dt>Last commit</dt><dd><span data-activity="2026-12-08T00:05:07Z"><time datetime="2026-12-08T00:05:07Z">2026-12-08</time></span></dd>
+        <dt>Latest release</dt><dd>v0.0.40 <time datetime="2026-12-08T01:36:08Z">2026-12-08</time></dd>
+        <dt>Project started</dt><dd><time datetime="2025-11-27T12:42:11Z">2025-11-27</time></dd>
+        <dt>Stars</dt><dd>323</dd>
+        <dt>Category</dt><dd>AI</dd>
+        <dt>License</dt><dd>MIT</dd>
+        <dt>Listed by</dt><dd>Found through its Omarchy topic</dd>
+        <dt>Tags</dt><dd>omarchy, ratatui, rust, speech-to-text, tui, dictation, hyprland, linux, transcription, voice-input, wayland, macos</dd>
+      </dl>
+    </section>
+  </main>
+  <script src="../../../common.js"></script>
+  <script src="../../../detail.js"></script>
+</body>
+</html>

@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src data: https://github.com https://*.githubusercontent.com https://*.s3.amazonaws.com; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' https://github.com https://*.githubusercontent.com https://*.s3.amazonaws.com; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="Community apps for Omarchy, indexed from GitHub every six hours.">
   <title>Oma Apps: community apps for Omarchy</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%239ece6a' d='M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1z'/%3E%3Cpath fill='%237aa2f7' d='M9 9h6v6H9z'/%3E%3C/svg%3E">
+  <link rel="icon" href="icon.svg">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -27,12 +27,20 @@
         <kbd aria-hidden="true">/</kbd>
       </label>
       <select id="sort" aria-label="Sort apps">
-        <option value="stars">Most Stars</option>
         <option value="updated">Recently Updated</option>
-        <option value="created">Newest</option>
+        <option value="stars">Most Stars</option>
+        <option value="added">Newest</option>
       </select>
+    </div>
+    <div class="checks">
+      <label class="check"><input id="ready" type="checkbox"> Ready to install</label>
+      <label class="check"><input id="active" type="checkbox"> Active projects</label>
       <label class="check"><input id="listed" type="checkbox"> Listed by author</label>
     </div>
+    <section id="new" aria-labelledby="new-title" hidden>
+      <h2 id="new-title">New</h2>
+      <div id="new-row" class="row"></div>
+    </section>
     <div id="categories" class="pills" role="group" aria-label="Category"></div>
     <p id="result" class="result" role="status">Loading apps…</p>
     <div id="grid" class="grid"></div>
@@ -77,12 +85,14 @@ oma-hub install t4t5/rencal</pre>
         <div class="title"><h2><a></a></h2><span class="stars"></span></div>
         <p class="byline">by <a class="author"></a></p>
         <p class="description"></p>
-        <p class="meta"><span class="badge"></span><span class="updated"></span><span class="license"></span></p>
+        <p class="meta"><span class="badge"></span><span class="license"></span></p>
+        <p class="activity"></p>
         <p class="method"></p>
         <div class="install"><code tabindex="0"></code><button class="button" type="button">Copy</button></div>
       </div>
     </article>
   </template>
+  <script src="common.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

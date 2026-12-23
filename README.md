@@ -24,7 +24,7 @@ Every field is optional, and the file may be empty.
 | `author` | string | Repository owner |
 | `license` | string | License GitHub detected |
 | `icon` | path or URL | None |
-| `screenshot` | path or URL | First screenshot in the README |
+| `screenshot` or `screenshots` | path or URL, or a list | Screenshots in the README |
 | `install` | string | See below |
 
 ```toml
@@ -51,7 +51,7 @@ Without an `install` field, the first of these that exists is used:
 2. A `.pkg.tar.*` package in the latest release
 3. An AppImage in the latest release
 4. `install.sh` at the repository root
-5. A Linux archive in the latest release
+5. A Linux archive in the latest release, with its program linked into `~/.local/bin`
 6. `git clone`
 
 ## What gets indexed
@@ -61,6 +61,12 @@ Without an `install` field, the first of these that exists is used:
 | Topic `omarchy-app` or `omarchy-apps` | Always listed |
 | `omarchy-app.toml` or `omastore.toml` at the repository root | Always listed |
 | Topic `omarchy` or `omarchy-linux` | At least 10 stars, a Linux release, and not a theme, plugin or dotfiles |
+
+Each app gets its own page at `app/<owner>/<repo>/`, with a preview when the link is shared in a chat.
+
+**Activity** comes from the last commit on the default branch: active up to 60 days, quiet up to 180, then "maybe abandoned".
+
+**Ready to install** means the command leaves something you can start. For a Linux archive, the crawler lists its contents to find the program, without unpacking or running it, and remembers the answer in `archives.json`.
 
 Forks, archived repositories and templates are skipped. Repositories that re-upload another app with the same manifest are dropped in favour of the one with most stars.
 
@@ -88,6 +94,12 @@ It shows the command and asks before running it.
 4. **Actions → Crawl → Run workflow** for the first crawl.
 5. Change the address at the top of `oma-hub` and in this file.
 
+### Finding manifests reliably
+
+Topics are always found. Searching for manifest files uses GitHub's code search, which often turns away the built-in Actions token. The crawl then keeps the apps it already knows, but misses new repositories that have a manifest and no topic.
+
+To fix that, create a fine-grained personal access token with **Public repositories** access and no other permissions, and save it as the repository secret `CRAWL_TOKEN`.
+
 GitHub pauses scheduled workflows after 60 days without repository activity.
 
 ## Develop
@@ -95,7 +107,7 @@ GitHub pauses scheduled workflows after 60 days without repository activity.
 Python 3.11 or later, no packages.
 
 ```sh
-python3 -m http.server                               # preview at http://localhost:8000
+python3 -m http.server --bind 127.0.0.1               # preview at http://localhost:8000
 python3 -m unittest                                  # tests
 GITHUB_TOKEN=$(gh auth token) python3 crawler.py     # rebuild apps.json
 ```

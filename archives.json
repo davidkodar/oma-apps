@@ -1,0 +1,162 @@
+{
+  "https://github.com/AlexZeitler/omalibre/releases/download/v0.1.5/omalibre-x86_64-linux.tar.gz": [
+    "omalibre",
+    "omalibre"
+  ],
+  "https://github.com/Balthazzahr/omatunes/releases/download/v1.3.1/omatunes-v1.3.1-x86_64-linux.tar.gz": [
+    "omatunes",
+    "omatunes"
+  ],
+  "https://github.com/FernandoX7/GitTurtle/releases/download/v0.1.5/GitTurtle-0.1.5-3e5c0be49198-linux-aarch64-release.tar.gz": [
+    "GitTurtle-0.1.5-3e5c0be49198-linux-aarch64-release/bin/gitturtle",
+    "gitturtle"
+  ],
+  "https://github.com/FernandoX7/GitTurtle/releases/download/v0.1.5/GitTurtle-0.1.5-3e5c0be49198-linux-x86_64-release.tar.gz": [
+    "GitTurtle-0.1.5-3e5c0be49198-linux-x86_64-release/bin/gitturtle",
+    "gitturtle"
+  ],
+  "https://github.com/KitsuneForgering/OmaStore/releases/download/v1.0.0/omastore-1.0.0-aarch64-linux.tar.gz": [
+    "usr/bin/omastore",
+    "omastore"
+  ],
+  "https://github.com/KitsuneForgering/OmaStore/releases/download/v1.0.0/omastore-1.0.0-x86_64-linux.tar.gz": [
+    "usr/bin/omastore",
+    "omastore"
+  ],
+  "https://github.com/LewisOrton/tailremote/releases/download/v2.4.0/TailRemote-arm64.tar.xz": [
+    "TailRemote.app/Contents/MacOS/TailRemote",
+    "TailRemote"
+  ],
+  "https://github.com/MayberryDT/ytfast/releases/download/v0.4.2/ytfast-v0.4.2-linux-x86_64.tar.gz": [
+    "ytfast-v0.4.2-linux-x86_64/ytfast",
+    "ytfast"
+  ],
+  "https://github.com/This-Is-NPC/omakure/releases/download/v0.4.7/omakure-v0.4.7-linux-aarch64.tar.gz": [
+    "omakure",
+    "omakure"
+  ],
+  "https://github.com/This-Is-NPC/omakure/releases/download/v0.4.7/omakure-v0.4.7-linux-x86_64.tar.gz": [
+    "omakure",
+    "omakure"
+  ],
+  "https://github.com/aloisdeniel/omarchy_calculator/releases/download/v0.1.1/omarchy_calculator-v0.1.1-x64.tar.gz": [
+    "omarchy_calculator",
+    "omarchy_calculator"
+  ],
+  "https://github.com/bjarneo/editor/releases/download/v0.3.4/editor-v0.3.4-aarch64-linux.tar.gz": [
+    "editor-v0.3.4-aarch64-linux/editor",
+    "editor"
+  ],
+  "https://github.com/bjarneo/editor/releases/download/v0.3.4/editor-v0.3.4-x86_64-linux.tar.gz": [
+    "editor-v0.3.4-x86_64-linux/editor",
+    "editor"
+  ],
+  "https://github.com/devmobasa/wayscriber/releases/download/v0.9.33/wayscriber-v0.9.33-linux-x86_64.tar.gz": [
+    "wayscriber-v0.9.33-linux-x86_64/usr/bin/wayscriber",
+    "wayscriber"
+  ],
+  "https://github.com/enhapu-afk/omaspec/releases/download/v1.8.0/omaspec-1.8.0-aarch64-linux.tar.gz": [
+    "omaspec-1.8.0-aarch64-linux/omaspec",
+    "omaspec"
+  ],
+  "https://github.com/enhapu-afk/omaspec/releases/download/v1.8.0/omaspec-1.8.0-x86_64-linux.tar.gz": [
+    "omaspec-1.8.0-x86_64-linux/omaspec",
+    "omaspec"
+  ],
+  "https://github.com/erans/hyprmon/releases/download/v0.0.18/hyprmon-linux-386.tar.gz": [
+    "hyprmon-linux-386",
+    "hyprmon"
+  ],
+  "https://github.com/erans/hyprmon/releases/download/v0.0.18/hyprmon-linux-amd64.tar.gz": [
+    "hyprmon-linux-amd64",
+    "hyprmon"
+  ],
+  "https://github.com/erans/hyprmon/releases/download/v0.0.18/hyprmon-linux-arm64.tar.gz": [
+    "hyprmon-linux-arm64",
+    "hyprmon"
+  ],
+  "https://github.com/guicybercode/kokuban.rs/releases/download/v0.4/kokuban-v0.4-x86_64-unknown-linux-gnu.tar.gz": [
+    "kokuban-v0.4-x86_64-unknown-linux-gnu/kokuban",
+    "kokuban"
+  ],
+  "https://github.com/ianswope/calix/releases/download/v0.12.0/calix-0.12.0-linux-x86_64.tar.gz": [
+    "calix-0.12.0-linux-x86_64/bin/calix",
+    "calix"
+  ],
+  "https://github.com/kjellberg/pdfr/releases/download/v0.6.1/pdfr-v0.6.1-aarch64-linux.tar.gz": [
+    "pdfr-v0.6.1-aarch64-linux/pdfr",
+    "pdfr"
+  ],
+  "https://github.com/kjellberg/pdfr/releases/download/v0.6.1/pdfr-v0.6.1-x86_64-linux.tar.gz": [
+    "pdfr-v0.6.1-x86_64-linux/pdfr",
+    "pdfr"
+  ],
+  "https://github.com/kristoferlund/ostt/releases/download/v0.0.40/ostt-aarch64-unknown-linux-gnu.tar.gz": [
+    "ostt-aarch64-unknown-linux-gnu/ostt",
+    "ostt"
+  ],
+  "https://github.com/kristoferlund/ostt/releases/download/v0.0.40/ostt-x86_64-unknown-linux-gnu.tar.gz": [
+    "ostt-x86_64-unknown-linux-gnu/ostt",
+    "ostt"
+  ],
+  "https://github.com/marselnenaj/tomacco/releases/download/v1.8.0/tomacco-1.8.0-Linux-x86_64.tar.gz": [
+    "tomacco-1.8.0-Linux-x86_64/bin/tomacco",
+    "tomacco"
+  ],
+  "https://github.com/pch/omafeed/releases/download/v0.3.1/omafeed-0.3.1-aarch64-linux.tar.gz": [
+    "usr/bin/omafeed",
+    "omafeed"
+  ],
+  "https://github.com/pdfrg/must/releases/download/v0.6.1/must_Linux_arm64.tar.gz": [
+    "must",
+    "must"
+  ],
+  "https://github.com/pdfrg/must/releases/download/v0.6.1/must_Linux_x86_64.tar.gz": [
+    "must",
+    "must"
+  ],
+  "https://github.com/pdfrg/rptui/releases/download/v1.5.0/rptui_Linux_arm64.tar.gz": [
+    "rptui",
+    "rptui"
+  ],
+  "https://github.com/pdfrg/rptui/releases/download/v1.5.0/rptui_Linux_x86_64.tar.gz": [
+    "rptui",
+    "rptui"
+  ],
+  "https://github.com/t4t5/owly/releases/download/v0.5.0/omdrop-owl-0.5.0-x86_64.tar.gz": [
+    "omdrop-owl-0.5.0-x86_64/usr/bin/owly",
+    "owly"
+  ],
+  "https://github.com/tahayvr/omarchist/releases/download/v2.2.0/omarchist-linux-aarch64.tar.gz": [
+    "omarchist",
+    "omarchist"
+  ],
+  "https://github.com/tahayvr/omarchist/releases/download/v2.2.0/omarchist-linux-x86_64.tar.gz": [
+    "omarchist",
+    "omarchist"
+  ],
+  "https://github.com/thisisgm/flea/releases/download/v0.5.2/flea-v0.5.2-linux-aarch64.tar.gz": [
+    "flea-0.5.2-linux-aarch64/flea",
+    "flea"
+  ],
+  "https://github.com/thisisgm/flea/releases/download/v0.5.2/flea-v0.5.2-linux-x86_64.tar.gz": [
+    "flea-0.5.2-linux-x86_64/flea",
+    "flea"
+  ],
+  "https://github.com/yamanahlawat/banshee/releases/download/v0.18.0/banshee-aarch64-unknown-linux-gnu.tar.xz": [
+    "banshee-aarch64-unknown-linux-gnu/banshee",
+    "banshee"
+  ],
+  "https://github.com/yamanahlawat/banshee/releases/download/v0.18.0/banshee-x86_64-unknown-linux-gnu.tar.xz": [
+    "banshee-x86_64-unknown-linux-gnu/banshee",
+    "banshee"
+  ],
+  "https://github.com/yarikov/kvn/releases/download/v0.40.0/kvn-0.40.0-aarch64-linux.tar.gz": [
+    "kvn-0.40.0-aarch64-linux/kvn",
+    "kvn"
+  ],
+  "https://github.com/yarikov/kvn/releases/download/v0.40.0/kvn-0.40.0-x86_64-linux.tar.gz": [
+    "kvn-0.40.0-x86_64-linux/kvn",
+    "kvn"
+  ]
+}

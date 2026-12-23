@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://github.com https://*.githubusercontent.com https://*.s3.amazonaws.com; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>omatunes for Omarchy: Oma Apps</title>
+  <meta name="description" content="A lightweight, local-only offline music player built in Rust. Designed specifically for seamless integration with Hyprland and the Omarchy configuration, it delivers fast, minimal, and resource-efficient audio playback directly from your local library without any external dependencies.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Oma Apps">
+  <meta property="og:title" content="omatunes">
+  <meta property="og:description" content="A lightweight, local-only offline music player built in Rust. Designed specifically for seamless integration with Hyprland and the Omarchy configuration, it delivers fast, minimal, and resource-efficient audio playback directly from your local library without any external dependencies.">
+  <meta property="og:url" content="https://davidkodar.github.io/oma-apps/app/Balthazzahr/omatunes/">
+  <meta property="og:image" content="https://raw.githubusercontent.com/Balthazzahr/omatunes/HEAD/assets/Main%20UI.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../../icon.svg">
+  <link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="button" href="../../../" data-back>← Back to apps</a>
+    <a class="logo" href="../../../">Oma Apps</a>
+  </header>
+  <main class="detail">
+    <div class="detail-head">
+      
+      <div>
+        <h1>omatunes</h1>
+        <p class="byline">by <a href="https://github.com/Balthazzahr">Balthazzahr</a></p>
+      </div>
+    </div>
+    <p class="lead">A lightweight, local-only offline music player built in Rust. Designed specifically for seamless integration with Hyprland and the Omarchy configuration, it delivers fast, minimal, and resource-efficient audio playback directly from your local library without any external dependencies.</p>
+    <p class="actions"><a class="button primary" href="https://github.com/Balthazzahr/omatunes">View on GitHub</a>
+      <a class="button" href="https://github.com/Balthazzahr/omatunes#readme">Read the README</a>
+      <button class="button" type="button" data-share>Copy link</button></p>
+    <section>
+      <h2>Install</h2>
+      <p class="soft">Unpacks the release into ~/.local/opt and links the program into ~/.local/bin.</p>
+      <pre id="install" class="wrap">mkdir -p ~/.local/opt/omatunes ~/.local/bin &amp;&amp; curl -fL https://github.com/Balthazzahr/omatunes/releases/download/v1.3.1/omatunes-v1.3.1-x86_64-linux.tar.gz | tar -xz -f - -C ~/.local/opt/omatunes &amp;&amp; ln -sf ~/.local/opt/omatunes/omatunes ~/.local/bin/omatunes</pre>
+      <button class="button" type="button" data-copy="install">Copy command</button>
+      <p>Then start it with <code>omatunes</code>.</p>
+      <details><summary>On an ARM computer</summary><pre id="arm" class="wrap">git clone https://github.com/Balthazzahr/omatunes.git</pre><button class="button" type="button" data-copy="arm">Copy command</button></details>
+      <p class="soft">Nobody has reviewed this app. Check the repository before you run anything.</p>
+    </section>
+    <section>
+      <h2>Screenshots</h2>
+      <div class="gallery">
+        <a href="https://raw.githubusercontent.com/Balthazzahr/omatunes/HEAD/assets/Main%20UI.png"><img src="https://raw.githubusercontent.com/Balthazzahr/omatunes/HEAD/assets/Main%20UI.png" alt="Screenshot 1 of omatunes" loading="lazy"></a>
+      </div>
+    </section>
+    <section class="facts">
+      <h2>Details</h2>
+      <dl>
+        <dt>Last commit</dt><dd><span data-activity="2026-12-13T07:40:34Z"><time datetime="2026-12-13T07:40:34Z">2026-12-13</time></span></dd>
+        <dt>Latest release</dt><dd>v1.3.1 <time datetime="2026-12-13T07:41:00Z">2026-12-13</time></dd>
+        <dt>Project started</dt><dd><time datetime="2026-06-14T05:11:27Z">2026-06-14</time></dd>
+        <dt>Stars</dt><dd>134</dd>
+        <dt>Category</dt><dd>Media</dd>
+        <dt>License</dt><dd>MIT</dd>
+        <dt>Listed by</dt><dd>Found through its Omarchy topic</dd>
+        <dt>Tags</dt><dd>arch, hyprland, iced, linux, mpris, music-player, omarchy, rust, waybar, wayland</dd>
+      </dl>
+    </section>
+  </main>
+  <script src="../../../common.js"></script>
+  <script src="../../../detail.js"></script>
+</body>
+</html>

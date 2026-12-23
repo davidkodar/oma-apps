@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://github.com https://*.githubusercontent.com https://*.s3.amazonaws.com; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>editor for Omarchy: Oma Apps</title>
+  <meta name="description" content="A modal code editor in Rust, built on Rune. Read fast. Edit quick.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Oma Apps">
+  <meta property="og:title" content="editor">
+  <meta property="og:description" content="A modal code editor in Rust, built on Rune. Read fast. Edit quick.">
+  <meta property="og:url" content="https://davidkodar.github.io/oma-apps/app/bjarneo/editor/">
+  <meta property="og:image" content="https://raw.githubusercontent.com/bjarneo/editor/HEAD/docs/media/demo.gif">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../../icon.svg">
+  <link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="button" href="../../../" data-back>← Back to apps</a>
+    <a class="logo" href="../../../">Oma Apps</a>
+  </header>
+  <main class="detail">
+    <div class="detail-head">
+      
+      <div>
+        <h1>editor</h1>
+        <p class="byline">by <a href="https://github.com/bjarneo">bjarneo</a></p>
+      </div>
+    </div>
+    <p class="lead">A modal code editor in Rust, built on Rune. Read fast. Edit quick.</p>
+    <p class="actions"><a class="button primary" href="https://github.com/bjarneo/editor">View on GitHub</a>
+      <a class="button" href="https://github.com/bjarneo/editor#readme">Read the README</a>
+      <button class="button" type="button" data-share>Copy link</button></p>
+    <section>
+      <h2>Install</h2>
+      <p class="soft">Unpacks the release into ~/.local/opt and links the program into ~/.local/bin.</p>
+      <pre id="install" class="wrap">mkdir -p ~/.local/opt/editor ~/.local/bin &amp;&amp; curl -fL https://github.com/bjarneo/editor/releases/download/v0.3.4/editor-v0.3.4-x86_64-linux.tar.gz | tar -xz -f - -C ~/.local/opt/editor &amp;&amp; ln -sf ~/.local/opt/editor/editor-v0.3.4-x86_64-linux/editor ~/.local/bin/editor</pre>
+      <button class="button" type="button" data-copy="install">Copy command</button>
+      <p>Then start it with <code>editor</code>.</p>
+      <details><summary>On an ARM computer</summary><pre id="arm" class="wrap">mkdir -p ~/.local/opt/editor ~/.local/bin &amp;&amp; curl -fL https://github.com/bjarneo/editor/releases/download/v0.3.4/editor-v0.3.4-aarch64-linux.tar.gz | tar -xz -f - -C ~/.local/opt/editor &amp;&amp; ln -sf ~/.local/opt/editor/editor-v0.3.4-aarch64-linux/editor ~/.local/bin/editor</pre><button class="button" type="button" data-copy="arm">Copy command</button></details>
+      <p class="soft">Nobody has reviewed this app. Check the repository before you run anything.</p>
+    </section>
+    <section>
+      <h2>Screenshots</h2>
+      <div class="gallery">
+        <a href="https://raw.githubusercontent.com/bjarneo/editor/HEAD/docs/media/demo.gif"><img src="https://raw.githubusercontent.com/bjarneo/editor/HEAD/docs/media/demo.gif" alt="Screenshot 1 of editor" loading="lazy"></a>
+        <a href="https://raw.githubusercontent.com/bjarneo/editor/HEAD/docs/media/finder.png"><img src="https://raw.githubusercontent.com/bjarneo/editor/HEAD/docs/media/finder.png" alt="Screenshot 2 of editor" loading="lazy"></a>
+        <a href="https://raw.githubusercontent.com/bjarneo/editor/HEAD/docs/media/settings.png"><img src="https://raw.githubusercontent.com/bjarneo/editor/HEAD/docs/media/settings.png" alt="Screenshot 3 of editor" loading="lazy"></a>
+      </div>
+    </section>
+    <section class="facts">
+      <h2>Details</h2>
+      <dl>
+        <dt>Last commit</dt><dd><span data-activity="2026-12-22T11:52:45Z"><time datetime="2026-12-22T11:52:45Z">2026-12-22</time></span></dd>
+        <dt>Latest release</dt><dd>v0.3.4 <time datetime="2026-11-28T18:11:57Z">2026-11-28</time></dd>
+        <dt>Project started</dt><dd><time datetime="2026-11-24T15:20:33Z">2026-11-24</time></dd>
+        <dt>Stars</dt><dd>44</dd>
+        <dt>Category</dt><dd>Community</dd>
+        <dt>License</dt><dd>MIT</dd>
+        <dt>Listed by</dt><dd>Found through its Omarchy topic</dd>
+        <dt>Tags</dt><dd>lsp, neovim, omarchy, rune, rust, text-editor, tree-sitter, vim</dd>
+      </dl>
+    </section>
+  </main>
+  <script src="../../../common.js"></script>
+  <script src="../../../detail.js"></script>
+</body>
+</html>

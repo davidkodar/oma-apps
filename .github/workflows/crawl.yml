@@ -22,12 +22,13 @@ jobs:
       - name: Build the catalog
         run: python3 -u crawler.py
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # CRAWL_TOKEN is optional. See "Finding manifests reliably" in the README.
+          GITHUB_TOKEN: ${{ secrets.CRAWL_TOKEN || secrets.GITHUB_TOKEN }}
       - name: Commit it if it changed
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          git add apps.json stats.json
+          git add apps.json stats.json archives.json app
           if git diff --cached --quiet; then
             echo "Catalog unchanged."
             exit 0

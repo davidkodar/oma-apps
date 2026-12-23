@@ -37,11 +37,13 @@
     <section>
       <h2>Install</h2>
       <p class="soft">Unpacks the release into ~/.local/opt and links the program into ~/.local/bin.</p>
+      <ul class="notice">
+        <li>Nobody has reviewed this app. Look through its repository before you install it.</li>
+      </ul>
       <pre id="install" class="wrap">mkdir -p ~/.local/opt/work-box ~/.local/bin &amp;&amp; curl -fL https://github.com/transientclover-ui/work-box/releases/download/v0.1.0/work-box-0.1.0-linux-x86_64.tar.gz | tar -xz -f - -C ~/.local/opt/work-box &amp;&amp; ln -sf ~/.local/opt/work-box/work-box-0.1.0-linux-x86_64/bin/work-box-orders ~/.local/bin/work-box-orders</pre>
       <button class="button" type="button" data-copy="install">Copy command</button>
       <p>Then start it with <code>work-box-orders</code>.</p>
       <details><summary>On an ARM computer</summary><pre id="arm" class="wrap">git clone https://github.com/transientclover-ui/work-box.git</pre><button class="button" type="button" data-copy="arm">Copy command</button></details>
-      <p class="soft">Nobody has reviewed this app. Check the repository before you run anything.</p>
     </section>
     <section>
       <h2>Screenshots</h2>
@@ -61,6 +63,8 @@
         <dt>Listed by</dt><dd>The author</dd>
         <dt>Tags</dt><dd>omarchy</dd>
       </dl>
+      <p class="soft"><a href="https://github.com/davidkodar/oma-apps/issues/new?template=report.yml&amp;title=Report%3A+transientclover-ui%2Fwork-box&amp;app=transientclover-ui%2Fwork-box">Report this app</a></p>
+      <p class="soft"><a href="https://github.com/davidkodar/oma-apps/issues/new?template=remove.yml&amp;title=Remove%3A+transientclover-ui%2Fwork-box&amp;app=transientclover-ui%2Fwork-box">This is mine, remove it</a></p>
     </section>
   </main>
   <script src="../../../common.js"></script>

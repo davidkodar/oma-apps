@@ -1,14 +1,16 @@
 "use strict";
 
 const METHODS = {
-  package: "Installs with pacman",
+  package: "Installs with pacman, needs admin rights",
   appimage: "AppImage, into ~/.local/bin",
   archive: "Unpacks the release into ~/.local/opt",
-  script: "Runs the project's install.sh",
+  script: "Runs the project's install.sh, read it first",
   source: "No release yet, clones source",
   unpack: "Unpacks only, start it yourself",
   custom: "Install command from the author",
 };
+const ADMIN = /\b(sudo|doas|pkexec|yay|paru|pacman)\b/;
+const YOUNG_DAYS = 30;
 const state = { apps: [], query: "", category: "All", sort: "updated", newStart: 0 };
 const CHECKS = {
   ready: (app) => app.ready,
@@ -102,6 +104,10 @@ function makeCard(app) {
   find(".activity").classList.add(level);
   find(".license").textContent = app.license;
   find(".method").textContent = METHODS[app.install_method === "archive" && !app.run ? "unpack" : app.install_method] ?? "";
+  if (app.install_method === "custom" && ADMIN.test(app.install)) find(".method").textContent += ", needs admin rights";
+  find(".method").classList.toggle("caution", app.install_method === "script" || ADMIN.test(app.install));
+  const age = Math.floor((Date.now() - new Date(app.created)) / 86400000);
+  if (age < YOUNG_DAYS) find(".young").textContent = `New project, started ${age} day${age === 1 ? "" : "s"} ago`;
   find("code").textContent = app.install;
   const button = find("button");
   button.setAttribute("aria-label", `Copy install command for ${app.name}`);

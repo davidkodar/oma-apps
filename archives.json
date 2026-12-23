@@ -23,14 +23,15 @@
     "usr/bin/omastore",
     "omastore"
   ],
-  "https://github.com/LewisOrton/tailremote/releases/download/v2.4.0/TailRemote-arm64.tar.xz": [
-    "TailRemote.app/Contents/MacOS/TailRemote",
-    "TailRemote"
+  "https://github.com/MayberryDT/ibara/releases/download/v0.3.16/ibara-0.3.16-1-x86_64.pkg.tar.zst": [
+    "https://github.com/MayberryDT/ibara/releases/download/v0.3.16/ibara-stream-0.3.16-1-x86_64.pkg.tar.zst",
+    "https://github.com/MayberryDT/ibara/releases/download/v0.3.16/ibara-view-0.3.16-1-x86_64.pkg.tar.zst"
   ],
   "https://github.com/MayberryDT/ytfast/releases/download/v0.4.2/ytfast-v0.4.2-linux-x86_64.tar.gz": [
     "ytfast-v0.4.2-linux-x86_64/ytfast",
     "ytfast"
   ],
+  "https://github.com/PixDevsApps/sealwax/releases/download/v1.9.4/sealwax-x86_64.pkg.tar.zst": [],
   "https://github.com/This-Is-NPC/omakure/releases/download/v0.4.7/omakure-v0.4.7-linux-aarch64.tar.gz": [
     "omakure",
     "omakure"
@@ -39,18 +40,12 @@
     "omakure",
     "omakure"
   ],
+  "https://github.com/This-Is-NPC/omunculus/releases/download/v0.5.0/omunculus-0.5.0-1-x86_64.pkg.tar.zst": [],
   "https://github.com/aloisdeniel/omarchy_calculator/releases/download/v0.1.1/omarchy_calculator-v0.1.1-x64.tar.gz": [
     "omarchy_calculator",
     "omarchy_calculator"
   ],
-  "https://github.com/bjarneo/editor/releases/download/v0.3.4/editor-v0.3.4-aarch64-linux.tar.gz": [
-    "editor-v0.3.4-aarch64-linux/editor",
-    "editor"
-  ],
-  "https://github.com/bjarneo/editor/releases/download/v0.3.4/editor-v0.3.4-x86_64-linux.tar.gz": [
-    "editor-v0.3.4-x86_64-linux/editor",
-    "editor"
-  ],
+  "https://github.com/btsouth/omaframe/releases/download/v0.13.0/omaframe-x86_64.pkg.tar.zst": [],
   "https://github.com/devmobasa/wayscriber/releases/download/v0.9.33/wayscriber-v0.9.33-linux-x86_64.tar.gz": [
     "wayscriber-v0.9.33-linux-x86_64/usr/bin/wayscriber",
     "wayscriber"
@@ -75,6 +70,8 @@
     "hyprmon-linux-arm64",
     "hyprmon"
   ],
+  "https://github.com/ferdousbhai/icloud-for-omarchy/releases/download/v0.24.0/icloud-0.24.0-1-aarch64.pkg.tar.zst": [],
+  "https://github.com/ferdousbhai/icloud-for-omarchy/releases/download/v0.24.0/icloud-0.24.0-1-x86_64.pkg.tar.zst": [],
   "https://github.com/guicybercode/kokuban.rs/releases/download/v0.4/kokuban-v0.4-x86_64-unknown-linux-gnu.tar.gz": [
     "kokuban-v0.4-x86_64-unknown-linux-gnu/kokuban",
     "kokuban"
@@ -99,6 +96,8 @@
     "ostt-x86_64-unknown-linux-gnu/ostt",
     "ostt"
   ],
+  "https://github.com/librasteve/omasheet/releases/download/v0.1.15/omasheet-0.1.15-1-aarch64.pkg.tar.zst": [],
+  "https://github.com/librasteve/omasheet/releases/download/v0.1.15/omasheet-0.1.15-1-x86_64.pkg.tar.zst": [],
   "https://github.com/marselnenaj/tomacco/releases/download/v1.8.0/tomacco-1.8.0-Linux-x86_64.tar.gz": [
     "tomacco-1.8.0-Linux-x86_64/bin/tomacco",
     "tomacco"

@@ -1,0 +1,30 @@
+name: Report an app
+description: Malware, a copy of someone else's work, a broken install or wrong details
+title: "Report: "
+body:
+  - type: input
+    id: app
+    attributes:
+      label: App
+      description: The repository, as owner/name
+    validations:
+      required: true
+  - type: dropdown
+    id: reason
+    attributes:
+      label: What is wrong?
+      options:
+        - Harmful or suspicious
+        - Copy of someone else's project
+        - Does not install
+        - Not an app
+        - Wrong details
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What did you see, and where?
+    validations:
+      required: true

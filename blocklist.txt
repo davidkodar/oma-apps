@@ -1,2 +1,3 @@
 # Repositories (owner/name) or whole accounts (owner) to keep out of the store.
 # One per line. Applied on the next crawl.
+Raiden-MeixElysia/omarchy-oppo-pad-4-pro  # Omarchy for a tablet, not an app

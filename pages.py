@@ -4,15 +4,20 @@ Static, so that chat apps can read the title and picture when a link is shared.
 """
 
 import os
+import re
 import shutil
+from datetime import datetime, timezone
 from html import escape
-from urllib.parse import quote
+from urllib.parse import quote, urlencode
+
+YOUNG_DAYS = 30
+ADMIN = re.compile(r"\b(sudo|doas|pkexec|yay|paru|pacman)\b")
 
 METHODS = {
-    "package": "Installs the release package with pacman. It asks for your password.",
+    "package": "Installs the release package with pacman.",
     "appimage": "Downloads the AppImage to ~/.local/bin.",
     "archive": "Unpacks the release into ~/.local/opt and links the program into ~/.local/bin.",
-    "script": "Runs the project's install.sh. Read it first: it can do anything.",
+    "script": "Downloads the project's install.sh and runs it.",
     "source": "This project has no Linux release yet, so this only downloads its source code.",
     "custom": "Install command written by the author.",
 }
@@ -55,14 +60,17 @@ PAGE = """<!doctype html>
     <section>
       <h2>Install</h2>
       <p class="soft">{method}</p>
+      <ul class="notice">
+{warnings}      </ul>
       <pre id="install" class="wrap">{install}</pre>
       <button class="button" type="button" data-copy="install">Copy command</button>
-{run}{arm}      <p class="soft">Nobody has reviewed this app. Check the repository before you run anything.</p>
-    </section>
+{run}{arm}    </section>
 {gallery}    <section class="facts">
       <h2>Details</h2>
       <dl>
 {facts}      </dl>
+      <p class="soft"><a href="{report}">Report this app</a></p>
+      <p class="soft"><a href="{remove}">This is mine, remove it</a></p>
     </section>
   </main>
   <script src="../../../common.js"></script>
@@ -72,8 +80,28 @@ PAGE = """<!doctype html>
 """
 
 
+def store_repo():
+    return os.environ.get("GITHUB_REPOSITORY", "davidkodar/oma-apps")
+
+
+def issue_url(template, title, app_id):
+    query = urlencode({"template": template, "title": f"{title}: {app_id}", "app": app_id})
+    return escape(f"https://github.com/{store_repo()}/issues/new?{query}")
+
+
+def warnings_for(app):
+    yield "Nobody has reviewed this app. Look through its repository before you install it."
+    days = (datetime.now(timezone.utc) - datetime.fromisoformat(app["created"])).days
+    if days < YOUNG_DAYS:
+        yield f"This project is new: it started on {app['created'][:10]}, so few people have tried it."
+    if ADMIN.search(app["install"]):
+        yield "This command asks for admin rights, which gives it control over your whole computer."
+    if app["install_method"] == "script":
+        yield "This command runs a script straight from the internet. Read install.sh first."
+
+
 def site_url():
-    owner, _, repo = os.environ.get("GITHUB_REPOSITORY", "davidkodar/oma-apps").partition("/")
+    owner, _, repo = store_repo().partition("/")
     return f"https://{owner.lower()}.github.io/{repo}/"
 
 
@@ -110,6 +138,8 @@ def render(app):
     return PAGE.format(
         name=e["name"], author=e["author"], owner=quote(app["owner"]), repo_url=e["repo_url"],
         description=e["description"] or "No description.", url=escape(f"{site_url()}app/{app['id']}/"),
+        warnings="".join(f"        <li>{escape(w)}</li>\n" for w in warnings_for(app)),
+        report=issue_url("report.yml", "Report", app["id"]), remove=issue_url("remove.yml", "Remove", app["id"]),
         image=image, icon=icon, gallery=gallery, run=run, arm=arm, install=e["install"], method=escape(method),
         facts="".join(f"        <dt>{k}</dt><dd>{v}</dd>\n" for k, v in facts if v))
 

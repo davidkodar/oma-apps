@@ -37,11 +37,13 @@
     <section>
       <h2>Install</h2>
       <p class="soft">Unpacks the release into ~/.local/opt and links the program into ~/.local/bin.</p>
+      <ul class="notice">
+        <li>Nobody has reviewed this app. Look through its repository before you install it.</li>
+      </ul>
       <pre id="install" class="wrap">mkdir -p ~/.local/opt/flea ~/.local/bin &amp;&amp; curl -fL https://github.com/thisisgm/flea/releases/download/v0.5.2/flea-v0.5.2-linux-x86_64.tar.gz | tar -xz -f - -C ~/.local/opt/flea &amp;&amp; ln -sf ~/.local/opt/flea/flea-0.5.2-linux-x86_64/flea ~/.local/bin/flea</pre>
       <button class="button" type="button" data-copy="install">Copy command</button>
       <p>Then start it with <code>flea</code>.</p>
       <details><summary>On an ARM computer</summary><pre id="arm" class="wrap">mkdir -p ~/.local/opt/flea ~/.local/bin &amp;&amp; curl -fL https://github.com/thisisgm/flea/releases/download/v0.5.2/flea-v0.5.2-linux-aarch64.tar.gz | tar -xz -f - -C ~/.local/opt/flea &amp;&amp; ln -sf ~/.local/opt/flea/flea-0.5.2-linux-aarch64/flea ~/.local/bin/flea</pre><button class="button" type="button" data-copy="arm">Copy command</button></details>
-      <p class="soft">Nobody has reviewed this app. Check the repository before you run anything.</p>
     </section>
     <section>
       <h2>Screenshots</h2>
@@ -63,6 +65,8 @@
         <dt>Listed by</dt><dd>Found through its Omarchy topic</dd>
         <dt>Tags</dt><dd>file-manager, hyprland, linux, omarchy, rust, wayland, gpui, tui, x11</dd>
       </dl>
+      <p class="soft"><a href="https://github.com/davidkodar/oma-apps/issues/new?template=report.yml&amp;title=Report%3A+thisisgm%2Fflea&amp;app=thisisgm%2Fflea">Report this app</a></p>
+      <p class="soft"><a href="https://github.com/davidkodar/oma-apps/issues/new?template=remove.yml&amp;title=Remove%3A+thisisgm%2Fflea&amp;app=thisisgm%2Fflea">This is mine, remove it</a></p>
     </section>
   </main>
   <script src="../../../common.js"></script>

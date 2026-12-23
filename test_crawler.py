@@ -2,6 +2,7 @@ import io
 import os
 import unittest
 import urllib.error
+from datetime import datetime, timedelta, timezone
 from unittest import mock
 
 import crawler
@@ -67,6 +68,29 @@ class Listing(unittest.TestCase):
         self.assertEqual(len(dropped), 1)
 
 
+class Trust(unittest.TestCase):
+    shipped = {"latestRelease": release("tool-x86_64.AppImage")}
+
+    def test_new_projects_are_held_back_unless_their_author_lists_them(self):
+        now = datetime.now(timezone.utc)
+        young, old = ((now - timedelta(days=d)).strftime("%Y-%m-%dT%H:%M:%SZ") for d in (9, 31))
+        found = {"repositoryTopics": topics("omarchy"), "stargazerCount": 7600, **self.shipped}
+        self.assertIsNone(crawler.build_entry(repo(createdAt=young, **found)))
+        self.assertIsNotNone(crawler.build_entry(repo(createdAt=old, **found)))
+        entry = crawler.build_entry(repo(createdAt=young, manifest0={"text": ""}))
+        self.assertIn("This project is new", crawler.pages.render(entry))
+
+    def test_self_described_plugins_stay_out(self):
+        self.assertIsNone(crawler.build_entry(repo(
+            description="Omarchy mail plugin with IMAP", repositoryTopics=topics("omarchy"), **self.shipped)))
+
+    def test_admin_rights_and_scripts_are_pointed_out(self):
+        page = lambda **c: crawler.pages.render(crawler.build_entry(repo(manifest0={"text": ""}, **c)))
+        self.assertIn("admin rights", page(latestRelease=release("tool-1-1-x86_64.pkg.tar.zst")))
+        self.assertIn("runs a script", page(installer={"byteSize": 1}))
+        self.assertNotIn("admin rights", page(**self.shipped))
+
+
 class Install(unittest.TestCase):
     def install(self, arch="x86_64", manifest=None, **changes):
         return crawler.install_for(repo(**changes), manifest or {}, arch)
@@ -117,6 +141,16 @@ class Programs(unittest.TestCase):
         self.assertEqual(self.pick("suite", (x, "suite-install")), [])
         self.assertEqual(self.pick("suite", (x, "one"), (x, "two")), [])
         self.assertEqual(self.pick("tool", (plain, "tool"), (x, "../tool"), (x, "a;b/tool")), [])
+
+    def test_packages_needed_from_the_same_release(self):
+        files = release("tool-1-1-x86_64.pkg.tar.zst", "tool-view-1-1-x86_64.pkg.tar.zst", "tool-git-1-1-x86_64.pkg.tar.zst")
+        main, view, other = files["releaseAssets"]["nodes"]
+        needs = crawler.needed_packages("pkgname = tool\ndepend = qt6-base\ndepend = tool-view=1-1\n", [view, other])
+        self.assertEqual(needs, [view["downloadUrl"]])
+        with mock.patch.dict(crawler.programs, {main["downloadUrl"]: needs}):
+            command = crawler.install_for(repo(latestRelease=files), {}, "x86_64")[0]
+        self.assertTrue(command.endswith(
+            "sudo pacman -U ~/.cache/tool-1-1-x86_64.pkg.tar.zst ~/.cache/tool-view-1-1-x86_64.pkg.tar.zst"))
 
     def test_archive_is_ready_only_with_a_program(self):
         files = release("tool-linux-x86_64.tar.gz")

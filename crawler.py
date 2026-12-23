@@ -42,6 +42,7 @@ waited = 0.0
 LISTED_TOPICS = ("omarchy-app", "omarchy-apps")
 DISCOVERY_TOPICS = ("omarchy", "omarchy-linux")
 DISCOVERY_MIN_STARS = 10
+DISCOVERY_MIN_DAYS = 30  # stars can be bought; time gives others a chance to look
 MANIFESTS = ("omarchy-app.toml", "omastore.toml")  # first match wins
 
 # Discovered repositories matching these are not apps.
@@ -53,6 +54,7 @@ NOT_APP_TOPICS = {
     "virtualization",
 }
 NOT_APP_NAME = re.compile(r"theme|dotfiles|^dots$|wallpaper|^awesome|plugin|template", re.I)
+NOT_APP_TEXT = re.compile(r"\bomarchy(?: [\w-]+)? plugin\b", re.I)
 NOT_APP_KINDS = {"theme", "plugin", "extension", "dotfiles"}
 
 DEFAULT_CATEGORY = "Community"
@@ -95,7 +97,9 @@ RESERVED = set("sudo su ssh scp git ls cat cp mv rm cd sh bash zsh fish env pyth
 MAX_ARCHIVE = 400_000_000  # bytes; larger archives are not looked into
 NOT_PROGRAM = re.compile(r"\.(so[\d.]*|sh|py|js|desktop|svg|png|txt|md|json|toml|service|dll|exe|a|o|1)$|(un)?install(er)?$|setup$", re.I)
 
-# Download URL -> [path of the program in the archive, command name], or [] if unclear.
+# What was found inside release files, by download URL:
+# archives: [path of the program, command name], or [] if unclear.
+# packages: download URLs of the packages it needs from the same release.
 programs = {}
 
 OTHER_ARCH = re.compile(r"i[36]86|[-_.](386|x86|32-?bit)(?![-_]?64)|x86[-_]32|armv\d|armhf|riscv|ppc64|s390", re.I)
@@ -363,11 +367,9 @@ def pick_program(listing, repo_name):
     return [found[0], PurePosixPath(found[0]).name] if len(found) == 1 else []
 
 
-def inspect_archive(asset, repo_name):
-    """List an archive while downloading it. Nothing is unpacked or run."""
-    if asset["size"] > MAX_ARCHIVE:
-        return []
-    command = ["tar", *f"-tv{tar_flag(asset['name'])}".split(), "-f", "-"]
+def read_tar(asset, action, *members):
+    """Run tar on a release file while downloading it. Returns (ok, output)."""
+    command = ["tar", *f"-{action}{tar_flag(asset['name'])}".split(), "-f", "-", *members]
     with tempfile.TemporaryFile("w+", errors="replace") as listing:
         tar = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=listing,
                                stderr=subprocess.DEVNULL, env={**os.environ, "LC_ALL": "C"})
@@ -375,7 +377,7 @@ def inspect_archive(asset, repo_name):
             with urllib.request.urlopen(asset["downloadUrl"], timeout=60) as response:
                 shutil.copyfileobj(response, tar.stdin, 1 << 20)
         except BrokenPipeError:
-            pass  # tar gave up on a damaged archive; its exit status says so
+            pass  # tar has what it wants, or gave up on a damaged file
         except BaseException:
             tar.kill()
             raise
@@ -386,24 +388,56 @@ def inspect_archive(asset, repo_name):
                 pass
             status = tar.wait()
         listing.seek(0)
-        return pick_program(listing.read(), repo_name) if status == 0 else []
+        return status == 0, listing.read()
+
+
+def inspect_archive(asset, repo_name):
+    """Find the program in an archive. Nothing is unpacked to disk or run."""
+    if asset["size"] > MAX_ARCHIVE:
+        return []
+    ok, listing = read_tar(asset, "tv")
+    return pick_program(listing, repo_name) if ok else []
+
+
+def package_name(file_name):
+    return re.sub(r"-[^-]+-[^-]+-[^-]+\.pkg\.tar\.\w+$", "", file_name)
+
+
+def needed_packages(pkginfo, siblings):
+    """Which packages of the same release this one depends on, as download URLs."""
+    by_name = {package_name(a["name"]): a["downloadUrl"] for a in siblings}
+    depends = re.findall(r"^depend = ([^<>=\s]+)", pkginfo, re.M)
+    return [by_name[name] for name in dict.fromkeys(depends) if name in by_name]
+
+
+def sibling_packages(repo, asset, arch):
+    return [a for a in repo["latestRelease"]["releaseAssets"]["nodes"]
+            if asset_type(a["name"]) == "package" and a["name"] != asset["name"]
+            and package_name(a["name"]) != package_name(asset["name"])
+            and re.search(rf"-({arch}|any)\.pkg", a["name"])]
 
 
 def inspect_archives(repos):
-    """Fill `programs` for archives whose manifest does not name the program."""
+    """Fill `programs` for release files that need a look inside."""
     todo = {}
     for repo in repos:
         manifest = read_manifest(repo)[1]
         for arch in ARCHES:
             asset, _ = pick_asset(repo, manifest, arch)
-            if (asset and asset_type(asset["name"]) == "archive" and asset["downloadUrl"] not in programs
-                    and install_for(repo, manifest, arch)[1] == "archive"
-                    and not linux_table(manifest, arch).get("exec")):
-                todo[asset["downloadUrl"]] = (asset, repo["name"])
+            if not asset or asset["downloadUrl"] in programs:
+                continue
+            method = install_for(repo, manifest, arch)[1]
+            if method == "archive" and not linux_table(manifest, arch).get("exec"):
+                todo[asset["downloadUrl"]] = (asset, repo["name"], None)
+            elif method == "package" and (siblings := sibling_packages(repo, asset, arch)):
+                todo[asset["downloadUrl"]] = (asset, repo["name"], siblings)
 
     def look(item):
+        asset, repo_name, siblings = item
         try:
-            return inspect_archive(*item)
+            if siblings:
+                return needed_packages(read_tar(asset, "xO", "--occurrence=1", ".PKGINFO")[1], siblings)
+            return inspect_archive(asset, repo_name)
         except (OSError, urllib.error.URLError) as error:
             print(f"  could not read {item[0]['name']}: {error}", file=sys.stderr)
             return None  # try again next time
@@ -412,7 +446,7 @@ def inspect_archives(repos):
         for url, result in zip(todo, pool.map(look, todo.values())):
             if result is not None:
                 programs[url] = result
-    print(f"archives inspected: {len(todo)}")
+    print(f"release files inspected: {len(todo)}")
 
 
 def command_name(name):
@@ -425,8 +459,11 @@ def asset_command(asset, repo, manifest, arch):
     url, name, kind = asset["downloadUrl"], asset["name"], asset_type(asset["name"])
     if kind == "package":
         # Not `pacman -U <url>`: pacman demands signatures for remote files.
-        return (f"curl -fL {shlex.quote(url)} -o ~/.cache/{shlex.quote(name)}"
-                f" && sudo pacman -U ~/.cache/{shlex.quote(name)}"), ""
+        urls = [url, *programs.get(url, [])]
+        files = [f"~/.cache/{shlex.quote(urllib.parse.unquote(u.rsplit('/', 1)[-1]))}" for u in urls]
+        downloads = " ".join(f"{shlex.quote(u)} -o {f}" for u, f in zip(urls, files))
+        early = "--fail-early " if len(urls) > 1 else ""
+        return f"curl -fL {early}{downloads} && sudo pacman -U {' '.join(files)}", ""
     if kind == "appimage":
         run = command_name(slug)
         return (f"mkdir -p ~/.local/bin && curl -fL {shlex.quote(url)} -o ~/.local/bin/{run}"
@@ -502,7 +539,9 @@ def build_entry(repo):
         released = {"package", "appimage", "archive"} & {method, method_arm}
         if not released:  # install.sh may outrank an archive that does exist
             released = any(pick_asset(repo, manifest, arch)[0] for arch in ARCHES)
+        age = datetime.now(timezone.utc) - datetime.fromisoformat(repo["createdAt"])
         if (repo["stargazerCount"] < DISCOVERY_MIN_STARS or not released
+                or age.days < DISCOVERY_MIN_DAYS or NOT_APP_TEXT.search(repo.get("description") or "")
                 or not looks_like_app(repo["name"], topics)):
             return None
 

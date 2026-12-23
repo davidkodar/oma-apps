@@ -1,0 +1,14 @@
+name: Remove my app
+description: For authors who do not want their project listed
+title: "Remove: "
+body:
+  - type: markdown
+    attributes:
+      value: Please open this from the GitHub account that owns the repository, or one of its members. No reason needed.
+  - type: input
+    id: app
+    attributes:
+      label: App
+      description: The repository, as owner/name. Write only the owner to remove everything from the account.
+    validations:
+      required: true

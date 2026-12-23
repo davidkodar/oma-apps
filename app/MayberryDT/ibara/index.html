@@ -36,11 +36,14 @@
       <button class="button" type="button" data-share>Copy link</button></p>
     <section>
       <h2>Install</h2>
-      <p class="soft">Installs the release package with pacman. It asks for your password.</p>
-      <pre id="install" class="wrap">curl -fL https://github.com/MayberryDT/ibara/releases/download/v0.3.16/ibara-0.3.16-1-x86_64.pkg.tar.zst -o ~/.cache/ibara-0.3.16-1-x86_64.pkg.tar.zst &amp;&amp; sudo pacman -U ~/.cache/ibara-0.3.16-1-x86_64.pkg.tar.zst</pre>
+      <p class="soft">Installs the release package with pacman.</p>
+      <ul class="notice">
+        <li>Nobody has reviewed this app. Look through its repository before you install it.</li>
+        <li>This command asks for admin rights, which gives it control over your whole computer.</li>
+      </ul>
+      <pre id="install" class="wrap">curl -fL --fail-early https://github.com/MayberryDT/ibara/releases/download/v0.3.16/ibara-0.3.16-1-x86_64.pkg.tar.zst -o ~/.cache/ibara-0.3.16-1-x86_64.pkg.tar.zst https://github.com/MayberryDT/ibara/releases/download/v0.3.16/ibara-stream-0.3.16-1-x86_64.pkg.tar.zst -o ~/.cache/ibara-stream-0.3.16-1-x86_64.pkg.tar.zst https://github.com/MayberryDT/ibara/releases/download/v0.3.16/ibara-view-0.3.16-1-x86_64.pkg.tar.zst -o ~/.cache/ibara-view-0.3.16-1-x86_64.pkg.tar.zst &amp;&amp; sudo pacman -U ~/.cache/ibara-0.3.16-1-x86_64.pkg.tar.zst ~/.cache/ibara-stream-0.3.16-1-x86_64.pkg.tar.zst ~/.cache/ibara-view-0.3.16-1-x86_64.pkg.tar.zst</pre>
       <button class="button" type="button" data-copy="install">Copy command</button>
       <details><summary>On an ARM computer</summary><pre id="arm" class="wrap">git clone https://github.com/MayberryDT/ibara.git</pre><button class="button" type="button" data-copy="arm">Copy command</button></details>
-      <p class="soft">Nobody has reviewed this app. Check the repository before you run anything.</p>
     </section>
     <section>
       <h2>Screenshots</h2>
@@ -60,6 +63,8 @@
         <dt>Listed by</dt><dd>Found through its Omarchy topic</dd>
         <dt>Tags</dt><dd>ai-agents, claude-code, codex, computer-use, hyprland, mcp, mcp-server, omarchy, llms-txt</dd>
       </dl>
+      <p class="soft"><a href="https://github.com/davidkodar/oma-apps/issues/new?template=report.yml&amp;title=Report%3A+MayberryDT%2Fibara&amp;app=MayberryDT%2Fibara">Report this app</a></p>
+      <p class="soft"><a href="https://github.com/davidkodar/oma-apps/issues/new?template=remove.yml&amp;title=Remove%3A+MayberryDT%2Fibara&amp;app=MayberryDT%2Fibara">This is mine, remove it</a></p>
     </section>
   </main>
   <script src="../../../common.js"></script>

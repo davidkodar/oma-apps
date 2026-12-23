@@ -36,11 +36,14 @@
       <button class="button" type="button" data-share>Copy link</button></p>
     <section>
       <h2>Install</h2>
-      <p class="soft">Installs the release package with pacman. It asks for your password.</p>
+      <p class="soft">Installs the release package with pacman.</p>
+      <ul class="notice">
+        <li>Nobody has reviewed this app. Look through its repository before you install it.</li>
+        <li>This command asks for admin rights, which gives it control over your whole computer.</li>
+      </ul>
       <pre id="install" class="wrap">curl -fL https://github.com/davidkodar/veylvik/releases/download/v0.1.3/veylvik-0.1.3-1-x86_64.pkg.tar.zst -o ~/.cache/veylvik-0.1.3-1-x86_64.pkg.tar.zst &amp;&amp; sudo pacman -U ~/.cache/veylvik-0.1.3-1-x86_64.pkg.tar.zst</pre>
       <button class="button" type="button" data-copy="install">Copy command</button>
       <details><summary>On an ARM computer</summary><pre id="arm" class="wrap">git clone https://github.com/davidkodar/veylvik.git</pre><button class="button" type="button" data-copy="arm">Copy command</button></details>
-      <p class="soft">Nobody has reviewed this app. Check the repository before you run anything.</p>
     </section>
     <section>
       <h2>Screenshots</h2>
@@ -63,6 +66,8 @@
         <dt>Listed by</dt><dd>The author</dd>
         <dt>Tags</dt><dd>3d, arch-linux, archlinux, compositing, compositor, gpl3, linux, mcp, motion-graphics, node-editor, omarchy, rust</dd>
       </dl>
+      <p class="soft"><a href="https://github.com/davidkodar/oma-apps/issues/new?template=report.yml&amp;title=Report%3A+davidkodar%2Fveylvik&amp;app=davidkodar%2Fveylvik">Report this app</a></p>
+      <p class="soft"><a href="https://github.com/davidkodar/oma-apps/issues/new?template=remove.yml&amp;title=Remove%3A+davidkodar%2Fveylvik&amp;app=davidkodar%2Fveylvik">This is mine, remove it</a></p>
     </section>
   </main>
   <script src="../../../common.js"></script>

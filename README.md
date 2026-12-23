@@ -60,7 +60,7 @@ Without an `install` field, the first of these that exists is used:
 |---|---|
 | Topic `omarchy-app` or `omarchy-apps` | Always listed |
 | `omarchy-app.toml` or `omastore.toml` at the repository root | Always listed |
-| Topic `omarchy` or `omarchy-linux` | At least 10 stars, a Linux release, and not a theme, plugin or dotfiles |
+| Topic `omarchy` or `omarchy-linux` | At least 10 stars, 30 days old, a Linux release, and not a theme, plugin or dotfiles |
 
 Each app gets its own page at `app/<owner>/<repo>/`, with a preview when the link is shared in a chat.
 
@@ -72,7 +72,9 @@ Each app gets its own page at `app/<owner>/<repo>/`, with a preview when the lin
 
 Forks, archived repositories and templates are skipped. Repositories that re-upload another app with the same manifest are dropped in favour of the one with most stars.
 
-To remove a repository or an account, add it to `blocklist.txt`.
+### Reporting or removing an app
+
+Every app page has links to report the app or, for its author, to have it removed. Both open an issue here. Maintainers remove a repository or an account by adding it to `blocklist.txt`; it is gone after the next crawl. Authors who opted in can also just take the topic or manifest away.
 
 **Nobody reviews these apps.** Anyone can add the topic, and an install command can do anything. Read it before running it.
 
@@ -113,3 +115,7 @@ python3 -m http.server --bind 127.0.0.1               # preview at http://localh
 python3 -m unittest                                  # tests
 GITHUB_TOKEN=$(gh auth token) python3 crawler.py     # rebuild apps.json
 ```
+
+## License
+
+[MIT](LICENSE). The listed apps have their own licenses.

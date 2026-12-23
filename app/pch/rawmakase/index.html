@@ -36,11 +36,14 @@
       <button class="button" type="button" data-share>Copy link</button></p>
     <section>
       <h2>Install</h2>
-      <p class="soft">Installs the release package with pacman. It asks for your password.</p>
+      <p class="soft">Installs the release package with pacman.</p>
+      <ul class="notice">
+        <li>Nobody has reviewed this app. Look through its repository before you install it.</li>
+        <li>This command asks for admin rights, which gives it control over your whole computer.</li>
+      </ul>
       <pre id="install" class="wrap">curl -fL https://github.com/pch/rawmakase/releases/download/v0.14.0/rawmakase-0.14.0-1-x86_64.pkg.tar.zst -o ~/.cache/rawmakase-0.14.0-1-x86_64.pkg.tar.zst &amp;&amp; sudo pacman -U ~/.cache/rawmakase-0.14.0-1-x86_64.pkg.tar.zst</pre>
       <button class="button" type="button" data-copy="install">Copy command</button>
       <details><summary>On an ARM computer</summary><pre id="arm" class="wrap">mkdir -p ~/.local/bin &amp;&amp; curl -fL https://github.com/pch/rawmakase/releases/download/v0.14.0/rawmakase-0.14.0-aarch64.AppImage -o ~/.local/bin/rawmakase &amp;&amp; chmod +x ~/.local/bin/rawmakase</pre><button class="button" type="button" data-copy="arm">Copy command</button></details>
-      <p class="soft">Nobody has reviewed this app. Check the repository before you run anything.</p>
     </section>
     <section>
       <h2>Screenshots</h2>
@@ -60,6 +63,8 @@
         <dt>Listed by</dt><dd>Found through its Omarchy topic</dd>
         <dt>Tags</dt><dd>photography, raw-editor, linux-desktop, omarchy</dd>
       </dl>
+      <p class="soft"><a href="https://github.com/davidkodar/oma-apps/issues/new?template=report.yml&amp;title=Report%3A+pch%2Frawmakase&amp;app=pch%2Frawmakase">Report this app</a></p>
+      <p class="soft"><a href="https://github.com/davidkodar/oma-apps/issues/new?template=remove.yml&amp;title=Remove%3A+pch%2Frawmakase&amp;app=pch%2Frawmakase">This is mine, remove it</a></p>
     </section>
   </main>
   <script src="../../../common.js"></script>

@@ -15,7 +15,7 @@ const CHECKS = {
   active: (app) => activity(app.updated).level === "active",
   listed: (app) => app.listed,
 };
-const NEW_COUNT = 10;
+const NEW_COUNT = 16;
 
 // Catalog text comes from strangers' repositories: textContent only, https only.
 const https = (url) => (typeof url === "string" && url.startsWith("https://") ? url : "");
@@ -46,7 +46,7 @@ const pageOf = (app) => `app/${app.id.split("/").map(encodeURIComponent).join("/
 function remember(event, app) {
   if (event.ctrlKey || event.metaKey || event.shiftKey) return; // opens elsewhere
   sessionStorage.setItem("opened", new URL(pageOf(app), location.href).pathname);
-  history.replaceState({ last: app.id, scroll: scrollY, row: $("new-row").scrollLeft }, "");
+  history.replaceState({ last: app.id, scroll: scrollY }, "");
   highlight(app.id);
 }
 
@@ -119,6 +119,14 @@ function renderNew() {
   }));
 }
 
+// Show whole rows only: one row, or a few on narrow windows where a row holds one or two.
+function fitNew() {
+  if ($("new").hidden) return;
+  const columns = getComputedStyle($("new-row")).gridTemplateColumns.split(" ").length;
+  const count = columns * ({ 1: 3, 2: 2 }[columns] ?? 1);
+  [...$("new-row").children].forEach((card, index) => { card.hidden = index >= count; });
+}
+
 function render() {
   const checks = Object.keys(CHECKS).filter((name) => $(name).checked);
   const words = state.query.toLowerCase().split(/\s+/).filter(Boolean);
@@ -134,6 +142,8 @@ function render() {
   }
 
   $("new").hidden = Boolean(words.length || checks.length || state.category !== "All" || !state.apps.length);
+
+  fitNew();
 
   const shown = pool.filter((app) => state.category === "All" || app.category === state.category);
   const key = state.sort;
@@ -169,6 +179,8 @@ async function start() {
     }
   });
 
+  addEventListener("resize", fitNew);
+
   try {
     state.apps = await load("apps.json");
   } catch (error) {
@@ -197,7 +209,6 @@ async function start() {
   // The browser restores the scroll position before the cards exist, so do it here.
   if (history.state?.last) {
     highlight(history.state.last);
-    $("new-row").scrollLeft = history.state.row;
     scrollTo(0, history.state.scroll);
   }
 

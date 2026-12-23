@@ -96,7 +96,7 @@ It shows the command and asks before running it.
 2. **Settings → Actions → General → Workflow permissions**: choose **Read and write permissions**.
 3. **Settings → Pages**: choose **Deploy from a branch**, then `main` and `/ (root)`.
 4. **Actions → Crawl → Run workflow** for the first crawl.
-5. Change the address at the top of `oma-hub` and in this file.
+5. Change the address in `oma-hub`, `index.html`, `404.html` and this file.
 
 ### Finding manifests reliably
 

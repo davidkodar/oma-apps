@@ -1,17 +1,16 @@
 {
-  "total": 124,
-  "listed": 60,
-  "last_updated": "2026-12-24T18:10:39Z",
+  "total": 126,
+  "listed": 61,
+  "last_updated": "2026-12-24T20:46:37Z",
   "categories": {
-    "Community": 29,
-    "Media": 21,
-    "Office": 21,
-    "AI": 13,
-    "Graphics": 11,
-    "Internet": 8,
-    "System": 7,
-    "Utilities": 7,
-    "Development": 6,
-    "Games": 1
+    "Media": 28,
+    "Office": 28,
+    "System": 19,
+    "Graphics": 15,
+    "AI": 11,
+    "Internet": 10,
+    "Development": 8,
+    "Utilities": 5,
+    "Games": 2
   }
 }

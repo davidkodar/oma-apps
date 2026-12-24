@@ -1,0 +1,6 @@
+# Corrections for apps the crawler puts in the wrong category: owner/name Category
+# A category set by the author in their own file always wins over this list.
+marselnenaj/tomacco Development
+ninepointlabs/autonomix-cli System
+parker-brown-family/terminal-delight System
+tahayvr/omarchist System

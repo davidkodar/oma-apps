@@ -78,6 +78,31 @@ CATEGORIES = {  # freedesktop categories and common GitHub topics
                  "clipboard annotations cli tui",
     "Education": "education science",
 }
+# Words that say what an app is for, looked up in its name, description and topics.
+CLUES = {category: re.compile(rf"\b(?:{words})\b", re.I) for category, words in {
+    "Media": r"music|audio|video editor|video|equali[sz]er|headphones|podcasts?|radio|sequencer|webcam|youtube|"
+             r"(?:screen )?recordings?|screen recorder|media player|subsonic|spotify|motion",
+    "Graphics": r"photos?|photography|image (?:viewer|editor)|raw (?:editor|photo)|pixel art|drawing|design suite|"
+                r"animation|photo gallery|wallpapers?",
+    "Office": r"calendars?|e-?mail|mail|spreadsheets?|presentations?|slides?|notes?|to-?dos?|pdfs?|documents?|"
+              r"markdown|xlsx|docx|excel|ebooks?|bookshelf|contacts|reminders|kanban|screenplay",
+    "Development": r"git client|code editor|ide|database|sql|developers?|developer tools|mermaid|plantuml|jira|"
+                   r"mobile (?:app )?development|debugger|api client",
+    "AI": r"(?:coding|ai) agents?|agents?|speech[ -]to[ -]text|voice[ -]to[ -]text|dictation|voice input|"
+          r"voice typing|transcri\w+|chatbot|local llm|harness",
+    "Internet": r"browser|vpn|rdp(?: server)?|vnc|remote desktop|localsend|airdrop|file (?:sharing|transfer)|rss|"
+                r"feed reader|speed ?test|chat|messag(?:es|ing)|torrents?|screen sharing",
+    "Games": r"games?|gaming|minecraft|steam|emulators?",
+    "System": r"file (?:manager|explorer)|system monitor|monitors?|disk (?:space|usage)|terminal emulator|native terminal|remote control|control your (?:\w+ )?(?:pc|computer)|"
+              r"keybindings?|workspaces?|window manager|session (?:save|manager)|app ?store|package manager|"
+              r"fleet|mdm|screen time|settings|install and update|install and launch",
+    "Utilities": r"calculator|clipboard|screenshots?|annotat\w+|backups?|back up|bootable|usb|timer|converter|launcher|"
+                 r"password manager",
+    "Education": r"learning|flashcards?|education\w*|language learning",
+}.items()}
+
+# Repository (lower case) -> category, from categories.txt.
+corrections = {}
 CATEGORY_OF = {word: cat for cat, words in CATEGORIES.items() for word in words.split()}
 
 IMAGE_HOSTS = ("github.com", "githubusercontent.com")
@@ -274,16 +299,48 @@ def readme_screenshots(repo):
     return list(dict.fromkeys(shots or plain[:1]))
 
 
-def pick_category(manifest, topics):
+def guess_category(name, description, topics):
+    """The category whose words fit best, or "" when nothing does.
+
+    What a project says about itself counts more than its topics, and what it
+    says first counts most.
+    """
+    text = f"{name}. {description}"
+    labels = " ".join(topics).replace("-", " ")
+    scores = {}
+    for category, pattern in CLUES.items():
+        found = list(pattern.finditer(text))
+        score = 3 * len({m[0].lower() for m in found}) + min(2, len({m[0].lower() for m in pattern.finditer(labels)}))
+        if score:
+            scores[category] = (score, -found[0].start() if found else -len(text))
+    if not scores:
+        # Plenty of apps use some AI. It is what they are for only if nothing else is.
+        known = next((CATEGORY_OF[t] for t in topics if CATEGORY_OF.get(t, "AI") != "AI"), "")
+        return known or ("AI" if re.search(r"\b(ai|llm|agentic)\b", f"{text} {labels}", re.I) else "")
+    first = max(scores, key=lambda c: scores[c][1])
+    return max(scores, key=lambda c: (scores[c][0] + 2 * (c == first), scores[c][1]))
+
+
+def pick_category(repo, manifest, topics):
+    """The author's choice, then our correction, then the best guess."""
     declared = manifest.get("category") or manifest.get("categories") or []
     declared = [declared] if isinstance(declared, str) else declared
-    declared = [clean(c, 24) for c in declared if isinstance(c, str) and clean(c, 24)]
     names = {name.lower(): name for name in CATEGORIES}
-    for word in declared + topics:
-        known = CATEGORY_OF.get(word.lower()) or names.get(word.lower())
-        if known:
-            return known
-    return DEFAULT_CATEGORY
+    for word in declared if isinstance(declared, list) else []:
+        word = clean(word, 24).lower()
+        if CATEGORY_OF.get(word) or names.get(word):
+            return CATEGORY_OF.get(word) or names[word]
+    fixed = corrections.get(repo["nameWithOwner"].lower())
+    description = " ".join(clean(manifest.get(k)) for k in ("tagline", "summary", "description"))
+    return fixed or guess_category(clean(manifest.get("name")) or repo["name"],
+                                   f"{description} {clean(repo.get('description'))}".strip(),
+                                   topics) or DEFAULT_CATEGORY
+
+
+def read_corrections(text):
+    """Lines of `owner/name Category`, for apps the guess gets wrong."""
+    rows = (line.split("#")[0].split() for line in text.splitlines())
+    return {row[0].lower(): row[1] for row in rows if len(row) == 2 and row[1] in CATEGORIES}
 
 
 # --- Install command ---------------------------------------------------------
@@ -560,7 +617,7 @@ def build_entry(repo):
         "name": clean(manifest.get("name"), 60) or clean(repo["name"], 60),
         "description": clean(manifest.get("tagline") or manifest.get("summary")
                              or manifest.get("description") or repo.get("description")),
-        "category": pick_category(manifest, topics),
+        "category": pick_category(repo, manifest, topics),
         "tags": (tags or topics)[:12],
         "author": clean(manifest.get("author"), 60) or repo["owner"]["login"],
         "owner": repo["owner"]["login"],
@@ -623,6 +680,7 @@ def main():
     programs.update(read_json("archives.json", {}))
     blocked = {line.split("#")[0].strip().lower()
                for line in (ROOT / "blocklist.txt").read_text().splitlines()} - {""}
+    corrections.update(read_corrections((ROOT / "categories.txt").read_text()))
     ids = {}
 
     for topic in LISTED_TOPICS + DISCOVERY_TOPICS:

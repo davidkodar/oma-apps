@@ -183,6 +183,23 @@ class RateLimit(unittest.TestCase):
         self.assertLessEqual(sum(c.args[0] for c in sleep.call_args_list), crawler.MAX_WAIT)
 
 
+class Categories(unittest.TestCase):
+    def pick(self, description, *names, manifest=None, name="tool"):
+        return crawler.pick_category(repo(name=name, description=description), manifest or {}, list(names))
+
+    def test_the_description_decides(self):
+        self.assertEqual(self.pick("Sticky Notes for Omarchy", "omarchy"), "Office")
+        self.assertEqual(self.pick("A free photo editor with on-device AI", "ai"), "Graphics")
+        self.assertEqual(self.pick("An assistant that uses AI"), "AI")
+        self.assertEqual(self.pick("Something else", "vpn"), "Internet")
+        self.assertEqual(self.pick("Something else"), "Community")
+
+    def test_author_beats_correction_beats_guess(self):
+        with mock.patch.dict(crawler.corrections, crawler.read_corrections("Ann/Tool Games  # why\nbad line here\na/b Nope")):
+            self.assertEqual(self.pick("A photo editor"), "Games")
+            self.assertEqual(self.pick("A photo editor", manifest={"category": "System"}), "System")
+
+
 class Images(unittest.TestCase):
     def test_urls(self):
         raw = "https://raw.githubusercontent.com/ann/tool/HEAD/"

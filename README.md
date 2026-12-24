@@ -23,7 +23,7 @@ Every field is optional, and the file may be empty.
 |---|---|---|
 | `name` | string | Repository name |
 | `tagline` or `description` | string | GitHub description |
-| `category` | string | Guessed from topics, else `Community` |
+| `category` | string | Guessed from the name, description and topics |
 | `tags` | list of strings | GitHub topics |
 | `author` | string | Repository owner |
 | `license` | string | License GitHub detected |
@@ -41,7 +41,7 @@ screenshot = "assets/screenshot.png"
 install = "yay -S my-app"
 ```
 
-- Categories: `AI`, `Development`, `Education`, `Games`, `Graphics`, `Internet`, `Media`, `Office`, `System`, `Utilities`. freedesktop names such as `AudioVideo` work too. Anything else becomes `Community`.
+- Categories: `AI`, `Development`, `Education`, `Games`, `Graphics`, `Internet`, `Media`, `Office`, `System`, `Utilities`. freedesktop names such as `AudioVideo` work too. Without a category the crawler guesses, and uses `Community` when it cannot. `categories.txt` corrects wrong guesses; the author's own choice always wins.
 - Images are paths in your repository, or `https` URLs on GitHub.
 - `install` must be one line of at most 500 characters, without invisible characters. Otherwise it is ignored.
 

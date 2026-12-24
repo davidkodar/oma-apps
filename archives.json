@@ -23,6 +23,14 @@
     "usr/bin/omastore",
     "omastore"
   ],
+  "https://github.com/L0nE-F0x/VibeForge/releases/download/v4.6.1/syncthing-2.1.7-linux-arm64.tar.zst": [
+    "syncthing-2.1.7-linux-arm64/syncthing",
+    "syncthing"
+  ],
+  "https://github.com/L0nE-F0x/VibeForge/releases/download/v4.6.1/syncthing-2.1.7-linux-x64.tar.zst": [
+    "syncthing-2.1.7-linux-x64/syncthing",
+    "syncthing"
+  ],
   "https://github.com/MayberryDT/ibara/releases/download/v0.3.16/ibara-0.3.16-1-x86_64.pkg.tar.zst": [
     "https://github.com/MayberryDT/ibara/releases/download/v0.3.16/ibara-stream-0.3.16-1-x86_64.pkg.tar.zst",
     "https://github.com/MayberryDT/ibara/releases/download/v0.3.16/ibara-view-0.3.16-1-x86_64.pkg.tar.zst"
@@ -44,6 +52,14 @@
   "https://github.com/aloisdeniel/omarchy_calculator/releases/download/v0.1.1/omarchy_calculator-v0.1.1-x64.tar.gz": [
     "omarchy_calculator",
     "omarchy_calculator"
+  ],
+  "https://github.com/bjarneo/editor/releases/download/v0.3.4/editor-v0.3.4-aarch64-linux.tar.gz": [
+    "editor-v0.3.4-aarch64-linux/editor",
+    "editor"
+  ],
+  "https://github.com/bjarneo/editor/releases/download/v0.3.4/editor-v0.3.4-x86_64-linux.tar.gz": [
+    "editor-v0.3.4-x86_64-linux/editor",
+    "editor"
   ],
   "https://github.com/btsouth/omaframe/releases/download/v0.13.0/omaframe-x86_64.pkg.tar.zst": [],
   "https://github.com/devmobasa/wayscriber/releases/download/v0.9.33/wayscriber-v0.9.33-linux-x86_64.tar.gz": [
@@ -98,6 +114,7 @@
   ],
   "https://github.com/librasteve/omasheet/releases/download/v0.1.15/omasheet-0.1.15-1-aarch64.pkg.tar.zst": [],
   "https://github.com/librasteve/omasheet/releases/download/v0.1.15/omasheet-0.1.15-1-x86_64.pkg.tar.zst": [],
+  "https://github.com/lutzlstein/oma-easel/releases/download/v0.5.3/oma-easel-x86_64.pkg.tar.zst": [],
   "https://github.com/marselnenaj/tomacco/releases/download/v1.8.0/tomacco-1.8.0-Linux-x86_64.tar.gz": [
     "tomacco-1.8.0-Linux-x86_64/bin/tomacco",
     "tomacco"
@@ -134,12 +151,12 @@
     "omarchist",
     "omarchist"
   ],
-  "https://github.com/thisisgm/flea/releases/download/v0.5.2/flea-v0.5.2-linux-aarch64.tar.gz": [
-    "flea-0.5.2-linux-aarch64/flea",
+  "https://github.com/thisisgm/flea/releases/download/v0.6.1/flea-v0.6.1-linux-aarch64.tar.gz": [
+    "flea-0.6.1-linux-aarch64/flea",
     "flea"
   ],
-  "https://github.com/thisisgm/flea/releases/download/v0.5.2/flea-v0.5.2-linux-x86_64.tar.gz": [
-    "flea-0.5.2-linux-x86_64/flea",
+  "https://github.com/thisisgm/flea/releases/download/v0.6.1/flea-v0.6.1-linux-x86_64.tar.gz": [
+    "flea-0.6.1-linux-x86_64/flea",
     "flea"
   ],
   "https://github.com/yamanahlawat/banshee/releases/download/v0.18.0/banshee-aarch64-unknown-linux-gnu.tar.xz": [

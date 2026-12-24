@@ -175,8 +175,11 @@ function render() {
   const shown = pool.filter((app) => inCategory(app, state.category));
   const key = state.sort;
   shown.sort((a, b) => (key === "stars" ? b.stars - a.stars : b[key].localeCompare(a[key])));
+  // The category buttons speak for themselves; ticked boxes and searches are easy to forget.
+  const narrowed = words.length > 0 || checks.length > 0;
+  $("clear").hidden = !narrowed;
   $("result").textContent = shown.length
-    ? `${shown.length} app${shown.length === 1 ? "" : "s"}`
+    ? `${shown.length}${narrowed ? ` of ${state.apps.length}` : ""} app${shown.length === 1 && !narrowed ? "" : "s"}`
     : "No apps match. Try another word or category.";
   $("grid").replaceChildren(...shown.map((app) => app.card ??= makeCard(app)));
   saveAddress();
@@ -207,6 +210,12 @@ async function start() {
   });
 
   addEventListener("resize", () => showNew());
+  $("clear").onclick = () => {
+    $("search").value = state.query = "";
+    for (const name of Object.keys(CHECKS)) $(name).checked = false;
+    chooseCategory("All");
+    $("result").focus({ preventScroll: true }); // the button itself is gone now
+  };
   $("new-prev").onclick = () => showNew(-1);
   $("new-next").onclick = () => showNew(1);
   $("new-all").onclick = () => {

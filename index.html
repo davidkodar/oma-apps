@@ -64,7 +64,10 @@
     </section>
     <div id="categories" class="pills" role="group" aria-label="Category"></div>
     <p class="caution-line">Apps are not checked by Oma Apps. Look at the project on GitHub before you install one.</p>
-    <p id="result" class="result" role="status">Loading apps…</p>
+    <div class="result">
+      <p id="result" role="status" tabindex="-1">Loading apps…</p>
+      <button id="clear" class="link" type="button" hidden>Clear filters</button>
+    </div>
     <div id="grid" class="grid"></div>
   </main>
 

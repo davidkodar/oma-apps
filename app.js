@@ -156,6 +156,15 @@ function chooseCategory(name) {
   render();
 }
 
+// In the visitor's own time zone. Many Europeans run their browser in American English,
+// so there the time zone decides on 24-hour time; elsewhere the browser's language does.
+function localTime(date, language = navigator.language) {
+  const { timeZone, hour12 } = new Intl.DateTimeFormat(language, { hour: "numeric" }).resolvedOptions();
+  const english = language.startsWith("en") ? language : "en-US";
+  const locale = hour12 && !timeZone.startsWith("Europe/") ? english : "en-GB";
+  return date.toLocaleString(locale, { dateStyle: "medium", timeStyle: "short" });
+}
+
 function render() {
   const checks = Object.keys(CHECKS).filter((name) => $(name).checked);
   const words = state.query.toLowerCase().split(/\s+/).filter(Boolean);
@@ -257,7 +266,7 @@ async function start() {
 
   const stats = await load("stats.json").catch(() => null);
   if (stats) {
-    const when = new Date(stats.last_updated).toLocaleString("en", { dateStyle: "medium", timeStyle: "short" });
+    const when = localTime(new Date(stats.last_updated));
     $("stats").textContent = `${stats.total} community apps for Omarchy. Updated ${when}.`;
   }
 }

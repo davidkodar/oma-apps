@@ -18,7 +18,7 @@ METHODS = {
     "appimage": "Downloads the AppImage to ~/.local/bin.",
     "archive": "Unpacks the release into ~/.local/opt and links the program into ~/.local/bin.",
     "script": "Downloads the project's install.sh and runs it.",
-    "source": "This project has no Linux release yet, so this only downloads its source code.",
+    "source": "There's no ready-made Linux download for this app yet. The command below only gets the source code.",
     "custom": "Install command written by the author.",
 }
 UNPACK_ONLY = "Unpacks the release into ~/.local/opt. Look in that folder for how to start it."
@@ -135,12 +135,15 @@ def render(app):
         ("Tags", escape(", ".join(app["tags"]))),
     ]
     method = UNPACK_ONLY if app["install_method"] == "archive" and not app["run"] else METHODS[app["install_method"]]
+    method = escape(method)
+    if app["install_method"] == "source":
+        method += f' To install it, follow the instructions in <a href="{e["repo_url"]}#readme">the project\'s README</a>.'
     return PAGE.format(
         name=e["name"], author=e["author"], owner=quote(app["owner"]), repo_url=e["repo_url"],
         description=e["description"] or "No description.", url=escape(f"{site_url()}app/{app['id']}/"),
         warnings="".join(f"        <li>{escape(w)}</li>\n" for w in warnings_for(app)),
         report=issue_url("report.yml", "Report", app["id"]), remove=issue_url("remove.yml", "Remove", app["id"]),
-        image=image, icon=icon, gallery=gallery, run=run, arm=arm, install=e["install"], method=escape(method),
+        image=image, icon=icon, gallery=gallery, run=run, arm=arm, install=e["install"], method=method,
         facts="".join(f"        <dt>{k}</dt><dd>{v}</dd>\n" for k, v in facts if v))
 
 

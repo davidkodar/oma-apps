@@ -5,7 +5,7 @@ const METHODS = {
   appimage: "AppImage, into ~/.local/bin",
   archive: "Unpacks the release into ~/.local/opt",
   script: "Runs the project's install.sh, read it first",
-  source: "No release yet, clones source",
+  source: "No download yet, needs manual setup",
   unpack: "Unpacks only, start it yourself",
   custom: "Install command from the author",
 };
@@ -104,7 +104,7 @@ function makeCard(app) {
   find(".license").textContent = app.license;
   find(".method").textContent = METHODS[app.install_method === "archive" && !app.run ? "unpack" : app.install_method] ?? "";
   if (app.install_method === "custom" && ADMIN.test(app.install)) find(".method").textContent += ", needs admin rights";
-  find(".method").classList.toggle("caution", app.install_method === "script" || ADMIN.test(app.install));
+  find(".method").classList.toggle("caution", ["script", "source"].includes(app.install_method) || ADMIN.test(app.install));
   const age = Math.floor((Date.now() - new Date(app.created)) / 86400000);
   if (age < YOUNG_DAYS) find(".young").textContent = `New project, started ${age} day${age === 1 ? "" : "s"} ago`;
   find("code").textContent = app.install;

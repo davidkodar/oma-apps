@@ -25,6 +25,9 @@ a:hover { color: var(--blue); text-decoration: underline; }
 .top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 28px 20px; }
 .brand h1, .brand .logo { font-size: 26px; font-weight: 700; line-height: 1.2; color: var(--green); }
 .brand p { color: var(--soft); }
+.top-links { display: flex; align-items: center; gap: 20px; flex: none; }
+.source { display: flex; align-items: center; gap: 8px; color: var(--soft); }
+.source:hover { color: var(--blue); text-decoration: none; }
 
 .button, select, .pills button {
   font: inherit; color: var(--text); background: var(--raised);
@@ -145,7 +148,12 @@ dialog pre { background: var(--sunken); border: 1px solid var(--line); padding: 
 
 @media (max-width: 560px) {
   .controls { justify-content: space-between; }
-  kbd { display: none; }
+  kbd, .source span { display: none; }
+  .top-links { gap: 6px; }
+  .source { padding: 10px; }
+  .top { flex-wrap: wrap; gap: 8px 12px; }
+  .brand { display: contents; }
+  .brand p:not(.logo) { order: 1; width: 100%; }
 }
 
 @media (min-width: 1100px) {

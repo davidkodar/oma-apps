@@ -68,6 +68,40 @@ class Listing(unittest.TestCase):
         self.assertEqual(len(dropped), 1)
 
 
+class OtherSystems(unittest.TestCase):
+    def entry(self, *names, **changes):
+        return crawler.build_entry(repo(**{"manifest1": {"text": ""}, "latestRelease": release(*names)} | changes))
+
+    def test_windows_and_mac_only_apps_stay_out(self):
+        self.assertIsNone(self.entry("tool-1.2-windows-x64-portable.zip", "tool-1.2-windows-x64.msi", "SHA256SUMS.txt"))
+        self.assertIsNone(self.entry("tool.dmg"))
+
+    def test_anything_for_linux_keeps_it(self):
+        for name in ("tool-linux-x86_64.tar.gz", "tool_amd64.deb", "tool", "tool-1.2.tar.gz"):
+            self.assertIsNotNone(self.entry("tool.msi", name), name)
+        self.assertIsNotNone(self.entry())
+        self.assertIsNotNone(self.entry("SHA256SUMS.txt"))
+        self.assertIsNotNone(self.entry("tool.msi", installer={"id": "x"}))
+        self.assertIsNotNone(self.entry("tool.msi", manifest1={"text": 'install = "cargo install tool"'}))
+
+
+class OutdatedNames(unittest.TestCase):
+    manifest = {"linux": {"x86_64": {"asset": "old-{version}-x86_64.tar.gz"},
+                          "aarch64": {"asset": "old-{version}-aarch64.tar.gz"}}}
+
+    def pick(self, *names, arch="x86_64"):
+        asset, _ = crawler.pick_asset(repo(latestRelease=release(*names)), self.manifest, arch)
+        return asset and asset["name"]
+
+    def test_a_package_is_used_when_no_declared_name_exists(self):
+        self.assertEqual(self.pick("new-1.2-linux-x86_64.pkg.tar.zst", "new-1.2-linux-x86_64.tar.gz"),
+                         "new-1.2-linux-x86_64.pkg.tar.zst")
+
+    def test_but_never_a_guessed_archive_or_a_machine_left_out(self):
+        self.assertIsNone(self.pick("plugin-linux-x86_64.tar.gz"))
+        self.assertIsNone(self.pick("old-1.2-x86_64.tar.gz", "new-aarch64.AppImage", arch="aarch64"))
+
+
 class Trust(unittest.TestCase):
     shipped = {"latestRelease": release("tool-x86_64.AppImage")}
 

@@ -36,12 +36,14 @@
       <button class="button" type="button" data-share>Copy link</button></p>
     <section>
       <h2>Install</h2>
-      <p class="soft">There&#x27;s no ready-made Linux download for this app yet. The command below only gets the source code. To install it, follow the instructions in <a href="https://github.com/ngjordan/sheets#readme">the project's README</a>.</p>
+      <p class="soft">Installs the release package with pacman.</p>
       <ul class="notice">
         <li><b>Not checked by Oma Apps.</b> Look at <a href="https://github.com/ngjordan/sheets">the project on GitHub</a> before you install it.</li>
+        <li>This command asks for admin rights, which gives it control over your whole computer.</li>
       </ul>
-      <pre id="install" class="wrap">git clone https://github.com/ngjordan/sheets.git</pre>
+      <pre id="install" class="wrap">curl -fL https://github.com/ngjordan/sheets/releases/download/v0.18.2/iridium-sheets-0.18.2-linux-x86_64.pkg.tar.zst -o ~/.cache/iridium-sheets-0.18.2-linux-x86_64.pkg.tar.zst &amp;&amp; sudo pacman -U ~/.cache/iridium-sheets-0.18.2-linux-x86_64.pkg.tar.zst</pre>
       <button class="button" type="button" data-copy="install">Copy command</button>
+      <details><summary>On an ARM computer</summary><pre id="arm" class="wrap">curl -fL https://github.com/ngjordan/sheets/releases/download/v0.18.2/iridium-sheets-0.18.2-linux-aarch64.pkg.tar.zst -o ~/.cache/iridium-sheets-0.18.2-linux-aarch64.pkg.tar.zst &amp;&amp; sudo pacman -U ~/.cache/iridium-sheets-0.18.2-linux-aarch64.pkg.tar.zst</pre><button class="button" type="button" data-copy="arm">Copy command</button></details>
     </section>
     <section>
       <h2>Screenshots</h2>

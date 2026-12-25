@@ -127,6 +127,8 @@ NOT_PROGRAM = re.compile(r"\.(so[\d.]*|sh|py|js|desktop|svg|png|txt|md|json|toml
 # packages: download URLs of the packages it needs from the same release.
 programs = {}
 
+FOREIGN_FILE = re.compile(r"\.(msi|msix|exe|dmg)$", re.I)
+SIDE_FILE = re.compile(r"sha(256|512)|checksum|\.(txt|md|json|ya?ml|sig|asc|minisig|blockmap)$", re.I)
 OTHER_ARCH = re.compile(r"i[36]86|[-_.](386|x86|32-?bit)(?![-_]?64)|x86[-_]32|armv\d|armhf|riscv|ppc64|s390", re.I)
 OTHER_OS = re.compile(r"darwin|macos|osx|apple|windows|win(?:32|64)|freebsd|android|\.exe", re.I)
 
@@ -371,13 +373,22 @@ def pick_asset(repo, manifest, arch):
     if not release:
         return None, False
     assets = [a for a in release["releaseAssets"]["nodes"] if asset_type(a["name"])]
-    table = linux_table(manifest, arch)
-    pattern = table.get("asset")
-    if isinstance(pattern, str):
-        version = re.sub(r"^\D*(?=\d)", "", release["tagName"])
+    version = re.sub(r"^\D*(?=\d)", "", release["tagName"])
+
+    def declared(machine):
+        pattern = linux_table(manifest, machine).get("asset")
+        if not isinstance(pattern, str):
+            return None
         pattern = pattern.replace("{version}", version).replace("{tag}", release["tagName"])
-        # A pattern that matches nothing means "not released for this machine".
-        return next((a for a in assets if fnmatch.fnmatchcase(a["name"], pattern)), None), True
+        return next((a for a in assets if fnmatch.fnmatchcase(a["name"], pattern)), None)
+
+    if isinstance(linux_table(manifest, arch).get("asset"), str):
+        if any(declared(machine) for machine in ARCHES):
+            # A pattern that matches nothing means "not released for this machine".
+            return declared(arch), True
+        # None of the names exist, so they are out of date. A package or AppImage is
+        # plainly the app; an archive could be anything, so leave that to the author.
+        assets = [a for a in assets if asset_type(a["name"]) != "archive"]
 
     def suits(name):
         if OTHER_OS.search(name) or OTHER_ARCH.search(name):
@@ -395,6 +406,14 @@ def pick_asset(repo, manifest, arch):
     fits = sorted((a for a in assets if suits(a["name"])),
                   key=lambda a: (order.index(asset_type(a["name"])), "musl" in a["name"], len(a["name"])))
     return next(iter(fits), None), False
+
+
+def only_for_others(repo):
+    """Whether the latest release has files for Windows or macOS and nothing else."""
+    names = [a["name"] for a in (repo.get("latestRelease") or {"releaseAssets": {"nodes": []}})["releaseAssets"]["nodes"]]
+    files = [n for n in names if not SIDE_FILE.search(n)]
+    return bool(files) and all(FOREIGN_FILE.search(n) or (OTHER_OS.search(n) and "linux" not in n.lower())
+                               for n in files)
 
 
 def tar_flag(name):
@@ -591,6 +610,8 @@ def build_entry(repo):
 
     install, method, run = install_for(repo, manifest, "x86_64")
     install_arm, method_arm, _ = install_for(repo, manifest, "aarch64")
+    if method == method_arm == "source" and only_for_others(repo):
+        return None  # often a manifest that came along when a Linux app was copied
     listed = bool(source) or any(t in topics for t in LISTED_TOPICS)
     if not listed:
         released = {"package", "appimage", "archive"} & {method, method_arm}

@@ -74,7 +74,7 @@ Each app gets its own page at `app/<owner>/<repo>/`, with a preview when the lin
 
 **Ready to install** means the command leaves something you can start. For a Linux archive, the crawler lists its contents to find the program, without unpacking or running it, and remembers the answer in `archives.json`.
 
-Forks, archived repositories and templates are skipped. Repositories that re-upload another app with the same manifest are dropped in favour of the one with most stars.
+Forks, archived repositories and templates are skipped, and so are apps whose latest release only has files for Windows or macOS. Repositories that re-upload another app with the same manifest are dropped in favour of the one with most stars.
 
 ### Reporting or removing an app
 

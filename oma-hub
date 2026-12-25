@@ -62,7 +62,7 @@ case "$command" in
     app=$(find_app "$1")
     show "$app"
     echo
-    echo "Not checked by Oma Apps. Look at the project on GitHub before you install it."
+    echo "Not checked by Oma Apps. Read the code on GitHub before you install it, or ask an AI to check it for you."
     read -rp "Run this command? [y/N] " answer </dev/tty
     [[ $answer == [yY]* ]] || die "cancelled"
     bash -c "$(jq -r .run <<<"$app")" ;;

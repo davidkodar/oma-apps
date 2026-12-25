@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://github.com https://*.githubusercontent.com https://*.s3.amazonaws.com; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="same-origin">
-  <title>beam for Omarchy: Oma Apps</title>
-  <meta name="description" content="Play videos fullscreen on a second monitor, TV or projector while you cue the next one in private. For Omarchy, powered by mpv.">
+  <title>Beam for Omarchy: Oma Apps</title>
+  <meta name="description" content="Play videos fullscreen on a second monitor, TV or projector while you cue the next one in private.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Oma Apps">
-  <meta property="og:title" content="beam">
-  <meta property="og:description" content="Play videos fullscreen on a second monitor, TV or projector while you cue the next one in private. For Omarchy, powered by mpv.">
+  <meta property="og:title" content="Beam">
+  <meta property="og:description" content="Play videos fullscreen on a second monitor, TV or projector while you cue the next one in private.">
   <meta property="og:url" content="https://davidkodar.github.io/oma-apps/app/jeancarlosg93/beam/">
   <meta property="og:image" content="https://raw.githubusercontent.com/jeancarlosg93/beam/HEAD/docs/screenshots/dark.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -24,43 +24,42 @@
   </header>
   <main class="detail">
     <div class="detail-head">
-      
+      <img class="app-icon" src="https://raw.githubusercontent.com/jeancarlosg93/beam/HEAD/pkgbuild/beam.svg" alt="">
       <div>
-        <h1>beam</h1>
+        <h1>Beam</h1>
         <p class="byline">by <a href="https://github.com/jeancarlosg93">jeancarlosg93</a></p>
       </div>
     </div>
-    <p class="lead">Play videos fullscreen on a second monitor, TV or projector while you cue the next one in private. For Omarchy, powered by mpv.</p>
+    <p class="lead">Play videos fullscreen on a second monitor, TV or projector while you cue the next one in private.</p>
     <p class="actions"><a class="button primary" href="https://github.com/jeancarlosg93/beam">View on GitHub</a>
       <a class="button" href="https://github.com/jeancarlosg93/beam#readme">Read the README</a>
       <button class="button" type="button" data-share>Copy link</button></p>
     <section>
       <h2>Install</h2>
-      <p class="soft">Installs the release package with pacman.</p>
+      <p class="soft">Install command written by the author.</p>
       <ul class="notice">
         <li><b>Not checked by Oma Apps.</b> Look at <a href="https://github.com/jeancarlosg93/beam">the project on GitHub</a> before you install it.</li>
-        <li>This command asks for admin rights, which gives it control over your whole computer.</li>
       </ul>
-      <pre id="install" class="wrap">curl -fL https://github.com/jeancarlosg93/beam/releases/download/v0.3.0/beam-0.3.0-1-x86_64.pkg.tar.zst -o ~/.cache/beam-0.3.0-1-x86_64.pkg.tar.zst &amp;&amp; sudo pacman -U ~/.cache/beam-0.3.0-1-x86_64.pkg.tar.zst</pre>
+      <pre id="install" class="wrap">mkdir -p ~/.local &amp;&amp; curl -fL https://github.com/jeancarlosg93/beam/releases/download/v0.4.0/beam-0.4.0-1-$(uname -m).pkg.tar.zst | tar --zstd -xf - -C ~/.local --strip-components=1 --keep-directory-symlink --no-overwrite-dir usr</pre>
       <button class="button" type="button" data-copy="install">Copy command</button>
-      <details><summary>On an ARM computer</summary><pre id="arm" class="wrap">git clone https://github.com/jeancarlosg93/beam.git</pre><button class="button" type="button" data-copy="arm">Copy command</button></details>
     </section>
     <section>
       <h2>Screenshots</h2>
       <div class="gallery">
-        <a href="https://raw.githubusercontent.com/jeancarlosg93/beam/HEAD/docs/screenshots/dark.png"><img src="https://raw.githubusercontent.com/jeancarlosg93/beam/HEAD/docs/screenshots/dark.png" alt="Screenshot 1 of beam" loading="lazy"></a>
-        <a href="https://raw.githubusercontent.com/jeancarlosg93/beam/HEAD/docs/screenshots/light.png"><img src="https://raw.githubusercontent.com/jeancarlosg93/beam/HEAD/docs/screenshots/light.png" alt="Screenshot 2 of beam" loading="lazy"></a>
-        <a href="https://raw.githubusercontent.com/jeancarlosg93/beam/HEAD/docs/screenshots/preview.png"><img src="https://raw.githubusercontent.com/jeancarlosg93/beam/HEAD/docs/screenshots/preview.png" alt="Screenshot 3 of beam" loading="lazy"></a>
+        <a href="https://raw.githubusercontent.com/jeancarlosg93/beam/HEAD/docs/screenshots/dark.png"><img src="https://raw.githubusercontent.com/jeancarlosg93/beam/HEAD/docs/screenshots/dark.png" alt="Screenshot 1 of Beam" loading="lazy"></a>
+        <a href="https://raw.githubusercontent.com/jeancarlosg93/beam/HEAD/docs/screenshots/preview.png"><img src="https://raw.githubusercontent.com/jeancarlosg93/beam/HEAD/docs/screenshots/preview.png" alt="Screenshot 2 of Beam" loading="lazy"></a>
+        <a href="https://raw.githubusercontent.com/jeancarlosg93/beam/HEAD/docs/screenshots/settings.png"><img src="https://raw.githubusercontent.com/jeancarlosg93/beam/HEAD/docs/screenshots/settings.png" alt="Screenshot 3 of Beam" loading="lazy"></a>
+        <a href="https://raw.githubusercontent.com/jeancarlosg93/beam/HEAD/docs/screenshots/light.png"><img src="https://raw.githubusercontent.com/jeancarlosg93/beam/HEAD/docs/screenshots/light.png" alt="Screenshot 4 of Beam" loading="lazy"></a>
       </div>
     </section>
     <section class="facts">
       <h2>Details</h2>
       <dl>
-        <dt>Last commit</dt><dd><span data-activity="2026-12-24T20:19:28Z"><time datetime="2026-12-24T20:19:28Z">2026-12-24</time></span></dd>
-        <dt>Latest release</dt><dd>v0.3.0 <time datetime="2026-12-24T20:22:03Z">2026-12-24</time></dd>
+        <dt>Last commit</dt><dd><span data-activity="2026-12-24T22:05:40Z"><time datetime="2026-12-24T22:05:40Z">2026-12-24</time></span></dd>
+        <dt>Latest release</dt><dd>v0.4.0 <time datetime="2026-12-24T22:06:26Z">2026-12-24</time></dd>
         <dt>Project started</dt><dd><time datetime="2026-10-28T18:26:51Z">2026-10-28</time></dd>
         <dt>Stars</dt><dd>0</dd>
-        <dt>Category</dt><dd>System</dd>
+        <dt>Category</dt><dd>Media</dd>
         <dt>License</dt><dd>MIT</dd>
         <dt>Listed by</dt><dd>The author</dd>
         <dt>Tags</dt><dd>arch-linux, chromecast, hyprland, mpv, omarchy, omarchy-app, projector, qml, qt6, video-player, wayland, multi-monitor</dd>

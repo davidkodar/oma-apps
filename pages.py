@@ -61,7 +61,7 @@ PAGE = """<!doctype html>
       <h2>Install</h2>
       <p class="soft">{method}</p>
       <ul class="notice">
-        <li><b>Not checked by Oma Apps.</b> Look at <a href="{repo_url}">the project on GitHub</a> before you install it.</li>
+        <li><b>Not checked by Oma Apps.</b> Read <a href="{repo_url}">the code on GitHub</a> before you install it, or ask an AI to check it for you.</li>
 {warnings}      </ul>
       <pre id="install" class="wrap">{install}</pre>
       <button class="button" type="button" data-copy="install">Copy command</button>

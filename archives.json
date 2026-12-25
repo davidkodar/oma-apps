@@ -23,11 +23,11 @@
     "usr/bin/omastore",
     "omastore"
   ],
-  "https://github.com/L0nE-F0x/VibeForge/releases/download/v4.6.1/syncthing-2.1.7-linux-arm64.tar.zst": [
+  "https://github.com/L0nE-F0x/VibeForge/releases/download/v4.7.0/syncthing-2.1.7-linux-arm64.tar.zst": [
     "syncthing-2.1.7-linux-arm64/syncthing",
     "syncthing"
   ],
-  "https://github.com/L0nE-F0x/VibeForge/releases/download/v4.6.1/syncthing-2.1.7-linux-x64.tar.zst": [
+  "https://github.com/L0nE-F0x/VibeForge/releases/download/v4.7.0/syncthing-2.1.7-linux-x64.tar.zst": [
     "syncthing-2.1.7-linux-x64/syncthing",
     "syncthing"
   ],

@@ -23,8 +23,8 @@
     "usr/bin/omastore",
     "omastore"
   ],
-  "https://github.com/L0nE-F0x/VibeForge/releases/download/v4.10.1/electron-45.7.0-linux-arm64.tar.zst": [],
-  "https://github.com/L0nE-F0x/VibeForge/releases/download/v4.10.1/syncthing-2.1.7-linux-x64.tar.zst": [
+  "https://github.com/L0nE-F0x/VibeForge/releases/download/v4.11.0/electron-45.7.0-linux-arm64.tar.zst": [],
+  "https://github.com/L0nE-F0x/VibeForge/releases/download/v4.11.0/syncthing-2.1.7-linux-x64.tar.zst": [
     "syncthing-2.1.7-linux-x64/syncthing",
     "syncthing"
   ],
@@ -109,8 +109,7 @@
     "ostt-x86_64-unknown-linux-gnu/ostt",
     "ostt"
   ],
-  "https://github.com/librasteve/omasheet/releases/download/v0.1.15/omasheet-0.1.15-1-aarch64.pkg.tar.zst": [],
-  "https://github.com/librasteve/omasheet/releases/download/v0.1.15/omasheet-0.1.15-1-x86_64.pkg.tar.zst": [],
+  "https://github.com/librasteve/omasheet/releases/download/v0.1.16/omasheet-0.1.16-1-x86_64.pkg.tar.zst": [],
   "https://github.com/lutzlstein/oma-easel/releases/download/v0.5.3/oma-easel-x86_64.pkg.tar.zst": [],
   "https://github.com/marselnenaj/tomacco/releases/download/v1.8.0/tomacco-1.8.0-Linux-x86_64.tar.gz": [
     "tomacco-1.8.0-Linux-x86_64/bin/tomacco",
@@ -136,6 +135,7 @@
     "rptui",
     "rptui"
   ],
+  "https://github.com/piermark/omarchy-enterprise/releases/download/v1.2.4/omarchy-enterprise-1.2.4-1-any.pkg.tar.zst": [],
   "https://github.com/t4t5/owly/releases/download/v0.5.0/omdrop-owl-0.5.0-x86_64.tar.gz": [
     "omdrop-owl-0.5.0-x86_64/usr/bin/owly",
     "owly"

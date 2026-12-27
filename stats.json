@@ -1,7 +1,7 @@
 {
-  "total": 125,
+  "total": 126,
   "listed": 59,
-  "last_updated": "2026-12-27T12:11:51Z",
+  "last_updated": "2026-12-27T18:10:07Z",
   "categories": {
     "Media": 28,
     "Office": 26,
@@ -11,6 +11,7 @@
     "Internet": 11,
     "Development": 8,
     "Utilities": 5,
-    "Games": 2
+    "Games": 2,
+    "Community": 1
   }
 }

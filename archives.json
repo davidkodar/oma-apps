@@ -116,7 +116,7 @@
     "tomacco-1.8.0-Linux-x86_64/bin/tomacco",
     "tomacco"
   ],
-  "https://github.com/pch/omafeed/releases/download/v0.3.1/omafeed-0.3.1-aarch64-linux.tar.gz": [
+  "https://github.com/pch/omafeed/releases/download/v0.3.2/omafeed-0.3.2-aarch64-linux.tar.gz": [
     "usr/bin/omafeed",
     "omafeed"
   ],

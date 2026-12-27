@@ -1,14 +1,14 @@
 {
-  "total": 124,
+  "total": 125,
   "listed": 59,
-  "last_updated": "2026-12-26T18:10:17Z",
+  "last_updated": "2026-12-27T00:23:41Z",
   "categories": {
     "Media": 28,
     "Office": 26,
     "System": 18,
     "Graphics": 15,
+    "AI": 12,
     "Internet": 11,
-    "AI": 11,
     "Development": 8,
     "Utilities": 5,
     "Games": 2

@@ -63,12 +63,12 @@
     "wayscriber-v0.9.33-linux-x86_64/usr/bin/wayscriber",
     "wayscriber"
   ],
-  "https://github.com/enhapu-afk/omaspec/releases/download/v1.8.0/omaspec-1.8.0-aarch64-linux.tar.gz": [
-    "omaspec-1.8.0-aarch64-linux/omaspec",
+  "https://github.com/enhapu-afk/omaspec/releases/download/v1.9.0/omaspec-1.9.0-aarch64-linux.tar.gz": [
+    "omaspec-1.9.0-aarch64-linux/omaspec",
     "omaspec"
   ],
-  "https://github.com/enhapu-afk/omaspec/releases/download/v1.8.0/omaspec-1.8.0-x86_64-linux.tar.gz": [
-    "omaspec-1.8.0-x86_64-linux/omaspec",
+  "https://github.com/enhapu-afk/omaspec/releases/download/v1.9.0/omaspec-1.9.0-x86_64-linux.tar.gz": [
+    "omaspec-1.9.0-x86_64-linux/omaspec",
     "omaspec"
   ],
   "https://github.com/erans/hyprmon/releases/download/v0.0.18/hyprmon-linux-386.tar.gz": [
@@ -109,6 +109,7 @@
     "ostt-x86_64-unknown-linux-gnu/ostt",
     "ostt"
   ],
+  "https://github.com/librasteve/omasheet/releases/download/v0.1.16/omasheet-0.1.16-1-aarch64.pkg.tar.zst": [],
   "https://github.com/librasteve/omasheet/releases/download/v0.1.16/omasheet-0.1.16-1-x86_64.pkg.tar.zst": [],
   "https://github.com/lutzlstein/oma-easel/releases/download/v0.5.3/oma-easel-x86_64.pkg.tar.zst": [],
   "https://github.com/marselnenaj/tomacco/releases/download/v1.8.0/tomacco-1.8.0-Linux-x86_64.tar.gz": [

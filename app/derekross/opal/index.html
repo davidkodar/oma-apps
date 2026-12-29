@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://github.com https://*.githubusercontent.com https://*.s3.amazonaws.com; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="same-origin">
+  <title>opal for Omarchy: Oma Apps</title>
+  <meta name="description" content="Nostr in your Omarchy bar: NIP-46 signer (bunker) with your nsec in the keyring, notifications, and NIP-38 now-playing/status">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Oma Apps">
+  <meta property="og:title" content="opal">
+  <meta property="og:description" content="Nostr in your Omarchy bar: NIP-46 signer (bunker) with your nsec in the keyring, notifications, and NIP-38 now-playing/status">
+  <meta property="og:url" content="https://davidkodar.github.io/oma-apps/app/derekross/opal/">
+  <link rel="icon" href="../../../icon.svg">
+  <link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="button" href="../../../" data-back>← Back to apps</a>
+    <a class="logo" href="../../../">Oma Apps</a>
+  </header>
+  <main class="detail">
+    <div class="detail-head">
+      
+      <div>
+        <h1>opal</h1>
+        <p class="byline">by <a href="https://github.com/derekross">derekross</a></p>
+      </div>
+    </div>
+    <p class="lead">Nostr in your Omarchy bar: NIP-46 signer (bunker) with your nsec in the keyring, notifications, and NIP-38 now-playing/status</p>
+    <p class="actions"><a class="button primary" href="https://github.com/derekross/opal">View on GitHub</a>
+      <a class="button" href="https://github.com/derekross/opal#readme">Read the README</a>
+      <button class="button" type="button" data-share>Copy link</button></p>
+    <section>
+      <h2>Install</h2>
+      <p class="soft">Unpacks the release into ~/.local/opt and links the program into ~/.local/bin.</p>
+      <ul class="notice">
+        <li><b>Not checked by Oma Apps.</b> Read <a href="https://github.com/derekross/opal">the code on GitHub</a> before you install it, or ask an AI to check it for you.</li>
+      </ul>
+      <pre id="install" class="wrap">mkdir -p ~/.local/opt/opal ~/.local/bin &amp;&amp; curl -fL https://github.com/derekross/opal/releases/download/v0.3.19/opal-v0.3.19-x86_64-linux.tar.gz | tar -xz -f - -C ~/.local/opt/opal &amp;&amp; ln -sf ~/.local/opt/opal/opal-v0.3.19-x86_64-linux/opal ~/.local/bin/opal</pre>
+      <button class="button" type="button" data-copy="install">Copy command</button>
+      <p>Then start it with <code>opal</code>.</p>
+      <details><summary>On an ARM computer</summary><pre id="arm" class="wrap">mkdir -p ~/.local/opt/opal ~/.local/bin &amp;&amp; curl -fL https://github.com/derekross/opal/releases/download/v0.3.19/opal-v0.3.19-aarch64-linux.tar.gz | tar -xz -f - -C ~/.local/opt/opal &amp;&amp; ln -sf ~/.local/opt/opal/opal-v0.3.19-aarch64-linux/opal ~/.local/bin/opal</pre><button class="button" type="button" data-copy="arm">Copy command</button></details>
+    </section>
+    <section class="facts">
+      <h2>Details</h2>
+      <dl>
+        <dt>Last commit</dt><dd><span data-activity="2026-12-27T21:39:59Z"><time datetime="2026-12-27T21:39:59Z">2026-12-27</time></span></dd>
+        <dt>Latest release</dt><dd>v0.3.19 <time datetime="2026-12-27T21:39:25Z">2026-12-27</time></dd>
+        <dt>Project started</dt><dd><time datetime="2026-09-24T21:10:20Z">2026-09-24</time></dd>
+        <dt>Stars</dt><dd>10</dd>
+        <dt>Category</dt><dd>Community</dd>
+        <dt>License</dt><dd>MIT</dd>
+        <dt>Listed by</dt><dd>Found through its Omarchy topic</dd>
+        <dt>Tags</dt><dd>bunker, hyprland, nip-46, nostr, omarchy, quickshell, rust</dd>
+      </dl>
+      <p class="soft"><a href="https://github.com/davidkodar/oma-apps/issues/new?template=report.yml&amp;title=Report%3A+derekross%2Fopal&amp;app=derekross%2Fopal">Report this app</a></p>
+      <p class="soft"><a href="https://github.com/davidkodar/oma-apps/issues/new?template=remove.yml&amp;title=Remove%3A+derekross%2Fopal&amp;app=derekross%2Fopal">This is mine, remove it</a></p>
+    </section>
+  </main>
+  <script src="../../../common.js"></script>
+  <script src="../../../detail.js"></script>
+</body>
+</html>

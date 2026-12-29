@@ -102,6 +102,23 @@ class OutdatedNames(unittest.TestCase):
         self.assertIsNone(self.pick("old-1.2-x86_64.tar.gz", "new-aarch64.AppImage", arch="aarch64"))
 
 
+class SeveralDownloads(unittest.TestCase):
+    def pick(self, *names, name="tool"):
+        return crawler.pick_asset(repo(name=name, latestRelease=release(*names)), {}, "x86_64")[0]["name"]
+
+    def test_the_app_wins_over_the_parts_it_runs_on(self):
+        self.assertEqual(self.pick("electron-45-linux-x64.tar.zst", "toolkit-1-linux-x64.tar.zst",
+                                   "tool-app-1.2-linux-x64.tar.zst", "tool-1.2-linux-x64.tar.zst"),
+                         "tool-1.2-linux-x64.tar.zst")
+        self.assertEqual(self.pick("qt-linux-x64.tar.gz", "Tool-1.2-linux-x64.tar.gz", name="omarchy-tool"),
+                         "Tool-1.2-linux-x64.tar.gz")
+
+    def test_a_package_still_comes_first_and_other_names_still_work(self):
+        self.assertEqual(self.pick("tool-linux-x64.tar.gz", "other-1.2-1-x86_64.pkg.tar.zst"),
+                         "other-1.2-1-x86_64.pkg.tar.zst")
+        self.assertEqual(self.pick("other-linux-x64.tar.gz"), "other-linux-x64.tar.gz")
+
+
 class Trust(unittest.TestCase):
     shipped = {"latestRelease": release("tool-x86_64.AppImage")}
 

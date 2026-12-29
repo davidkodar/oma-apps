@@ -58,6 +58,8 @@ Without an `install` field, the first of these that exists is used:
 5. A Linux archive in the latest release, with its program linked into `~/.local/bin`
 6. `git clone`
 
+If a release has several files of the same kind, one named after the repository goes first.
+
 ## What gets indexed
 
 | Found through | Condition |

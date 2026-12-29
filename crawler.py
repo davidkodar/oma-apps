@@ -367,6 +367,12 @@ def linux_table(manifest, arch):
     return {}
 
 
+def program_names(repo_name):
+    """What an app's program is likely called, judging by its repository."""
+    base = re.sub(r"\.\w+$", "", repo_name.lower())
+    return list(dict.fromkeys((base, re.sub(r"^omarchy[-_]|[-_](omarchy|linux|gpui|cli)$", "", base))))
+
+
 def pick_asset(repo, manifest, arch):
     """Return (asset, declared): the author's pattern first, then the best guess."""
     release = repo.get("latestRelease")
@@ -402,9 +408,14 @@ def pick_asset(repo, manifest, arch):
             return "-any." in name
         return arch == "x86_64" and (kind == "appimage" or "linux" in name.lower())
 
+    def named_after_app(name):
+        return any(re.match(re.escape(n) + r"(?![a-z])", name.lower()) for n in program_names(repo["name"]))
+
+    # Releases may carry the parts an app runs on, such as Electron, next to the app itself.
     order = ("package", "appimage", "archive")
     fits = sorted((a for a in assets if suits(a["name"])),
-                  key=lambda a: (order.index(asset_type(a["name"])), "musl" in a["name"], len(a["name"])))
+                  key=lambda a: (order.index(asset_type(a["name"])), not named_after_app(a["name"]),
+                                 "musl" in a["name"], len(a["name"])))
     return next(iter(fits), None), False
 
 
@@ -429,9 +440,7 @@ def pick_program(listing, repo_name):
             path = parts[5].removeprefix("./")
             if re.fullmatch(r"[\w.+-][\w./+-]*", path) and ".." not in path and not NOT_PROGRAM.search(path):
                 found.append(path)
-    base = re.sub(r"\.\w+$", "", repo_name.lower())
-    wanted = list(dict.fromkeys((base, re.sub(r"^omarchy[-_]|[-_](omarchy|linux|gpui|cli)$", "", base))))
-    for name in wanted:
+    for name in program_names(repo_name):
         exact = [p for p in found if PurePosixPath(p).name.lower() == name]
         if exact:
             best = min(exact, key=lambda p: ("bin" not in p.split("/")[:-1], p.count("/"), p))

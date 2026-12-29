@@ -23,11 +23,8 @@
     "usr/bin/omastore",
     "omastore"
   ],
-  "https://github.com/L0nE-F0x/VibeForge/releases/download/v4.12.0/electron-45.8.2-linux-x64.tar.zst": [],
-  "https://github.com/L0nE-F0x/VibeForge/releases/download/v4.12.0/syncthing-2.1.7-linux-arm64.tar.zst": [
-    "syncthing-2.1.7-linux-arm64/syncthing",
-    "syncthing"
-  ],
+  "https://github.com/L0nE-F0x/VibeForge/releases/download/v4.13.0/electron-45.8.2-linux-arm64.tar.zst": [],
+  "https://github.com/L0nE-F0x/VibeForge/releases/download/v4.13.0/electron-45.8.2-linux-x64.tar.zst": [],
   "https://github.com/MayberryDT/ibara/releases/download/v0.3.16/ibara-0.3.16-1-x86_64.pkg.tar.zst": [
     "https://github.com/MayberryDT/ibara/releases/download/v0.3.16/ibara-stream-0.3.16-1-x86_64.pkg.tar.zst",
     "https://github.com/MayberryDT/ibara/releases/download/v0.3.16/ibara-view-0.3.16-1-x86_64.pkg.tar.zst"

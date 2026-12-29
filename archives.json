@@ -25,6 +25,14 @@
   ],
   "https://github.com/L0nE-F0x/VibeForge/releases/download/v4.13.0/electron-45.8.2-linux-arm64.tar.zst": [],
   "https://github.com/L0nE-F0x/VibeForge/releases/download/v4.13.0/electron-45.8.2-linux-x64.tar.zst": [],
+  "https://github.com/L0nE-F0x/VibeForge/releases/download/v4.13.0/vibeforge-4.13.0-linux-arm64.tar.zst": [
+    "vibeforge-4.13.0-linux-arm64/scripts/vibeforge",
+    "vibeforge"
+  ],
+  "https://github.com/L0nE-F0x/VibeForge/releases/download/v4.13.0/vibeforge-4.13.0-linux-x64.tar.zst": [
+    "vibeforge-4.13.0-linux-x64/scripts/vibeforge",
+    "vibeforge"
+  ],
   "https://github.com/MayberryDT/ibara/releases/download/v0.3.16/ibara-0.3.16-1-x86_64.pkg.tar.zst": [
     "https://github.com/MayberryDT/ibara/releases/download/v0.3.16/ibara-stream-0.3.16-1-x86_64.pkg.tar.zst",
     "https://github.com/MayberryDT/ibara/releases/download/v0.3.16/ibara-view-0.3.16-1-x86_64.pkg.tar.zst"
@@ -68,12 +76,12 @@
     "wayscriber-v0.9.33-linux-x86_64/usr/bin/wayscriber",
     "wayscriber"
   ],
-  "https://github.com/enhapu-afk/omaspec/releases/download/v1.9.0/omaspec-1.9.0-aarch64-linux.tar.gz": [
-    "omaspec-1.9.0-aarch64-linux/omaspec",
+  "https://github.com/enhapu-afk/omaspec/releases/download/v1.10.0/omaspec-1.10.0-aarch64-linux.tar.gz": [
+    "omaspec-1.10.0-aarch64-linux/omaspec",
     "omaspec"
   ],
-  "https://github.com/enhapu-afk/omaspec/releases/download/v1.9.0/omaspec-1.9.0-x86_64-linux.tar.gz": [
-    "omaspec-1.9.0-x86_64-linux/omaspec",
+  "https://github.com/enhapu-afk/omaspec/releases/download/v1.10.0/omaspec-1.10.0-x86_64-linux.tar.gz": [
+    "omaspec-1.10.0-x86_64-linux/omaspec",
     "omaspec"
   ],
   "https://github.com/erans/hyprmon/releases/download/v0.0.18/hyprmon-linux-386.tar.gz": [

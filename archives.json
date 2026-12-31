@@ -39,7 +39,7 @@
     "ytfast-v0.4.2-linux-x86_64/ytfast",
     "ytfast"
   ],
-  "https://github.com/PixDevsApps/sealwax/releases/download/v1.9.4/sealwax-x86_64.pkg.tar.zst": [],
+  "https://github.com/PixDevsApps/sealwax/releases/download/v1.10.0/sealwax-x86_64.pkg.tar.zst": [],
   "https://github.com/This-Is-NPC/omakure/releases/download/v0.4.7/omakure-v0.4.7-linux-aarch64.tar.gz": [
     "omakure",
     "omakure"
@@ -120,8 +120,8 @@
     "ostt-x86_64-unknown-linux-gnu/ostt",
     "ostt"
   ],
-  "https://github.com/librasteve/omasheet/releases/download/v0.1.16/omasheet-0.1.16-1-aarch64.pkg.tar.zst": [],
-  "https://github.com/librasteve/omasheet/releases/download/v0.1.16/omasheet-0.1.16-1-x86_64.pkg.tar.zst": [],
+  "https://github.com/librasteve/omasheet/releases/download/v0.1.17/omasheet-0.1.17-1-aarch64.pkg.tar.zst": [],
+  "https://github.com/librasteve/omasheet/releases/download/v0.1.17/omasheet-0.1.17-1-x86_64.pkg.tar.zst": [],
   "https://github.com/lutzlstein/oma-easel/releases/download/v0.5.3/oma-easel-x86_64.pkg.tar.zst": [],
   "https://github.com/marselnenaj/tomacco/releases/download/v1.8.0/tomacco-1.8.0-Linux-x86_64.tar.gz": [
     "tomacco-1.8.0-Linux-x86_64/bin/tomacco",

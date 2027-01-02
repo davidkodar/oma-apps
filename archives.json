@@ -161,11 +161,11 @@
     "omdrop-owl-0.5.0-x86_64/usr/bin/owly",
     "owly"
   ],
-  "https://github.com/tahayvr/omarchist/releases/download/v2.2.0/omarchist-linux-aarch64.tar.gz": [
+  "https://github.com/tahayvr/omarchist/releases/download/v2.3.0/omarchist-linux-aarch64.tar.gz": [
     "omarchist",
     "omarchist"
   ],
-  "https://github.com/tahayvr/omarchist/releases/download/v2.2.0/omarchist-linux-x86_64.tar.gz": [
+  "https://github.com/tahayvr/omarchist/releases/download/v2.3.0/omarchist-linux-x86_64.tar.gz": [
     "omarchist",
     "omarchist"
   ],

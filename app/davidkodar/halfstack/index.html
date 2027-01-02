@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://github.com https://*.githubusercontent.com https://*.s3.amazonaws.com; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="same-origin">
+  <title>Halfstack for Omarchy: Oma Apps</title>
+  <meta name="description" content="Play guitar through modeled amps, cabinets and pedals, loop riffs with drums and record takes on Linux.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Oma Apps">
+  <meta property="og:title" content="Halfstack">
+  <meta property="og:description" content="Play guitar through modeled amps, cabinets and pedals, loop riffs with drums and record takes on Linux.">
+  <meta property="og:url" content="https://davidkodar.github.io/oma-apps/app/davidkodar/halfstack/">
+  <meta property="og:image" content="https://raw.githubusercontent.com/davidkodar/halfstack/HEAD/docs/main.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../../icon.svg">
+  <link rel="stylesheet" href="../../../style.css">
+</head>
+<body>
+  <header class="bar">
+    <a class="button" href="../../../" data-back>← Back to apps</a>
+    <a class="logo" href="../../../">Oma Apps</a>
+  </header>
+  <main class="detail">
+    <div class="detail-head">
+      <img class="app-icon" src="https://raw.githubusercontent.com/davidkodar/halfstack/HEAD/crates/app/launcher/icons/green/512.png" alt="">
+      <div>
+        <h1>Halfstack</h1>
+        <p class="byline">by <a href="https://github.com/davidkodar">davidkodar</a></p>
+      </div>
+    </div>
+    <p class="lead">Play guitar through modeled amps, cabinets and pedals, loop riffs with drums and record takes on Linux.</p>
+    <p class="actions"><a class="button primary" href="https://github.com/davidkodar/halfstack">View on GitHub</a>
+      <a class="button" href="https://github.com/davidkodar/halfstack#readme">Read the README</a>
+      <button class="button" type="button" data-share>Copy link</button></p>
+    <section>
+      <h2>Install</h2>
+      <p class="soft">Installs the release package with pacman.</p>
+      <ul class="notice">
+        <li><b>Not checked by Oma Apps.</b> Read <a href="https://github.com/davidkodar/halfstack">the code on GitHub</a> before you install it, or ask an AI to check it for you.</li>
+        <li>This project is new: it started on 2026-12-25, so few people have tried it.</li>
+        <li>This command asks for admin rights, which gives it control over your whole computer.</li>
+      </ul>
+      <pre id="install" class="wrap">curl -fL https://github.com/davidkodar/halfstack/releases/download/v0.1.0/halfstack-0.1.0-1-x86_64.pkg.tar.zst -o ~/.cache/halfstack-0.1.0-1-x86_64.pkg.tar.zst &amp;&amp; sudo pacman -U ~/.cache/halfstack-0.1.0-1-x86_64.pkg.tar.zst</pre>
+      <button class="button" type="button" data-copy="install">Copy command</button>
+      <details><summary>On an ARM computer</summary><pre id="arm" class="wrap">curl -fL https://github.com/davidkodar/halfstack/releases/download/v0.1.0/halfstack-0.1.0-1-aarch64.pkg.tar.zst -o ~/.cache/halfstack-0.1.0-1-aarch64.pkg.tar.zst &amp;&amp; sudo pacman -U ~/.cache/halfstack-0.1.0-1-aarch64.pkg.tar.zst</pre><button class="button" type="button" data-copy="arm">Copy command</button></details>
+    </section>
+    <section>
+      <h2>Screenshots</h2>
+      <div class="gallery">
+        <a href="https://raw.githubusercontent.com/davidkodar/halfstack/HEAD/docs/main.webp"><img src="https://raw.githubusercontent.com/davidkodar/halfstack/HEAD/docs/main.webp" alt="Screenshot 1 of Halfstack" loading="lazy"></a>
+        <a href="https://raw.githubusercontent.com/davidkodar/halfstack/HEAD/docs/two-amps.webp"><img src="https://raw.githubusercontent.com/davidkodar/halfstack/HEAD/docs/two-amps.webp" alt="Screenshot 2 of Halfstack" loading="lazy"></a>
+        <a href="https://raw.githubusercontent.com/davidkodar/halfstack/HEAD/docs/pedalboard.webp"><img src="https://raw.githubusercontent.com/davidkodar/halfstack/HEAD/docs/pedalboard.webp" alt="Screenshot 3 of Halfstack" loading="lazy"></a>
+        <a href="https://raw.githubusercontent.com/davidkodar/halfstack/HEAD/docs/acoustic.webp"><img src="https://raw.githubusercontent.com/davidkodar/halfstack/HEAD/docs/acoustic.webp" alt="Screenshot 4 of Halfstack" loading="lazy"></a>
+        <a href="https://raw.githubusercontent.com/davidkodar/halfstack/HEAD/docs/drums.webp"><img src="https://raw.githubusercontent.com/davidkodar/halfstack/HEAD/docs/drums.webp" alt="Screenshot 5 of Halfstack" loading="lazy"></a>
+      </div>
+    </section>
+    <section class="facts">
+      <h2>Details</h2>
+      <dl>
+        <dt>Last commit</dt><dd><span data-activity="2027-01-02T12:44:10Z"><time datetime="2027-01-02T12:44:10Z">2027-01-02</time></span></dd>
+        <dt>Latest release</dt><dd>v0.1.0 <time datetime="2027-01-02T11:49:09Z">2027-01-02</time></dd>
+        <dt>Project started</dt><dd><time datetime="2026-12-25T14:55:43Z">2026-12-25</time></dd>
+        <dt>Stars</dt><dd>0</dd>
+        <dt>Category</dt><dd>Media</dd>
+        <dt>License</dt><dd>GPL-3.0</dd>
+        <dt>Listed by</dt><dd>The author</dd>
+        <dt>Tags</dt><dd>amp-simulator, appimage, arm64, audio-plugin, clap-plugin, dsp, guitar, guitar-effects, jack, linux-audio, music-production, neural-amp-modeler</dd>
+      </dl>
+      <p class="soft"><a href="https://github.com/davidkodar/oma-apps/issues/new?template=report.yml&amp;title=Report%3A+davidkodar%2Fhalfstack&amp;app=davidkodar%2Fhalfstack">Report this app</a></p>
+      <p class="soft"><a href="https://github.com/davidkodar/oma-apps/issues/new?template=remove.yml&amp;title=Remove%3A+davidkodar%2Fhalfstack&amp;app=davidkodar%2Fhalfstack">This is mine, remove it</a></p>
+    </section>
+  </main>
+  <script src="../../../common.js"></script>
+  <script src="../../../detail.js"></script>
+</body>
+</html>

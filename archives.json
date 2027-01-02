@@ -3,6 +3,10 @@
     "omalibre",
     "omalibre"
   ],
+  "https://github.com/AyushKr2003/trailboard/releases/download/v0.3.0/trailboard-x86_64.tar.xz": [
+    "trailboard-0.3.0-x86_64/trailboard",
+    "trailboard"
+  ],
   "https://github.com/Balthazzahr/omatunes/releases/download/v1.4.4/omatunes-v1.4.4-x86_64-linux.tar.gz": [
     "omatunes",
     "omatunes"
@@ -31,10 +35,11 @@
     "vibeforge-4.15.0-linux-x64/scripts/vibeforge",
     "vibeforge"
   ],
-  "https://github.com/LewisOrton/tailremote/releases/download/v2.6.1/TailRemote-arm64.tar.xz": [
+  "https://github.com/LewisOrton/tailremote/releases/download/v2.6.2/TailRemote-arm64.tar.xz": [
     "TailRemote.app/Contents/MacOS/TailRemote",
     "TailRemote"
   ],
+  "https://github.com/LewisOrton/tailremote/releases/download/v2.6.2/tailremote-x86_64.pkg.tar.zst": [],
   "https://github.com/MayberryDT/ibara/releases/download/v0.3.16/ibara-0.3.16-1-x86_64.pkg.tar.zst": [
     "https://github.com/MayberryDT/ibara/releases/download/v0.3.16/ibara-stream-0.3.16-1-x86_64.pkg.tar.zst",
     "https://github.com/MayberryDT/ibara/releases/download/v0.3.16/ibara-view-0.3.16-1-x86_64.pkg.tar.zst"
